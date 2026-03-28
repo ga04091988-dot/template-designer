@@ -1,0 +1,2817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collage Template Designer Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #0f0f1a;
+            --bg2: #161625;
+            --bg3: #1e1e32;
+            --bg4: #282845;
+            --border: #2a2a4a;
+            --border2: #3a3a5a;
+            --text: #e8e8f0;
+            --text2: #a0a0c0;
+            --text3: #707090;
+            --accent: #6c5ce7;
+            --accent2: #a29bfe;
+            --accent-glow: rgba(108, 92, 231, 0.3);
+            --red: #ff6b6b;
+            --green: #2ed573;
+            --cyan: #00d2d3;
+            --orange: #ffa502;
+            --radius: 8px;
+            --radius2: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none
+        }
+
+        #sidebar {
+            width: 280px;
+            min-width: 280px;
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 50
+        }
+
+        .sidebar-header {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .sidebar-header .logo {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px
+        }
+
+        .sidebar-header h2 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px
+        }
+
+        .sidebar-header small {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            display: block;
+            margin-top: 1px
+        }
+
+        .sidebar-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 20px
+        }
+
+        .sb-section {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .sb-section-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .sb-section-title .badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 9px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-weight: 600
+        }
+
+        .sb-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 9px 12px;
+            margin-bottom: 4px;
+            background: var(--bg3);
+            color: var(--text2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 12px;
+            font-family: inherit;
+            transition: all .15s;
+            text-align: left
+        }
+
+        .sb-btn:hover {
+            background: var(--bg4);
+            border-color: var(--border2);
+            color: var(--text)
+        }
+
+        .sb-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff
+        }
+
+        .sb-btn .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 14px;
+            flex-shrink: 0
+        }
+
+        .sb-btn .shortcut {
+            margin-left: auto;
+            font-size: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--text3)
+        }
+
+        #ratioGrid {
+            display: none;
+            margin-top: 8px
+        }
+
+        #ratioGrid.open {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px
+        }
+
+        .ratio-btn {
+            padding: 7px 2px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text3);
+            font-size: 11px;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: center;
+            transition: all .15s;
+            font-weight: 500
+        }
+
+        .ratio-btn:hover {
+            background: var(--bg3);
+            border-color: var(--accent);
+            color: var(--text)
+        }
+
+        .ratio-btn.selected {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            font-weight: 600
+        }
+
+        #frameList {
+            max-height: 200px;
+            overflow-y: auto
+        }
+
+        .frame-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 8px;
+            margin-bottom: 3px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all .15s
+        }
+
+        .frame-item:hover {
+            border-color: var(--accent)
+        }
+
+        .frame-item.selected {
+            border-color: var(--accent);
+            background: rgba(108, 92, 231, 0.12)
+        }
+
+        .frame-item .fi-color {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            flex-shrink: 0
+        }
+
+        .frame-item .fi-info {
+            flex: 1;
+            overflow: hidden
+        }
+
+        .frame-item .fi-name {
+            font-weight: 500;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .frame-item .fi-size {
+            font-size: 9px;
+            color: var(--text3);
+            margin-top: 1px
+        }
+
+        .frame-item .fi-actions {
+            display: flex;
+            gap: 2px
+        }
+
+        .frame-item .fi-btn {
+            width: 20px;
+            height: 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: var(--text3);
+            transition: all .15s
+        }
+
+        .frame-item .fi-btn:hover {
+            background: var(--bg3);
+            color: var(--text)
+        }
+
+        .frame-item .fi-btn.del:hover {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--red)
+        }
+
+        .prop-row {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 5px;
+            align-items: center
+        }
+
+        .prop-label {
+            font-size: 10px;
+            color: var(--text3);
+            width: 16px;
+            flex-shrink: 0;
+            text-align: center;
+            font-weight: 600
+        }
+
+        .prop-input {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 5px 6px;
+            color: var(--text);
+            font-size: 11px;
+            font-family: inherit;
+            outline: none;
+            transition: border .15s;
+            -moz-appearance: textfield;
+            min-width: 0
+        }
+
+        .prop-input:focus {
+            border-color: var(--accent)
+        }
+
+        .prop-input::-webkit-inner-spin-button {
+            -webkit-appearance: none
+        }
+
+        .prop-input.px-input {
+            color: var(--orange);
+            font-size: 10px
+        }
+
+        .prop-unit {
+            font-size: 8px;
+            color: var(--text3);
+            flex-shrink: 0;
+            width: 14px
+        }
+
+        .sb-action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 6px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all .15s
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: #fff;
+            box-shadow: 0 2px 10px var(--accent-glow)
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 4px 20px var(--accent-glow)
+        }
+
+        .btn-danger {
+            background: rgba(255, 107, 107, 0.15);
+            color: var(--red);
+            border: 1px solid rgba(255, 107, 107, 0.2)
+        }
+
+        .btn-danger:hover {
+            background: rgba(255, 107, 107, 0.25)
+        }
+
+        .btn-secondary {
+            background: var(--bg3);
+            color: var(--text2);
+            border: 1px solid var(--border)
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg4);
+            color: var(--text)
+        }
+
+        .btn-import {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 206, 201, 0.3)
+        }
+
+        .btn-import:hover {
+            filter: brightness(1.1)
+        }
+
+        .gap-section {
+            margin-top: 4px;
+            padding: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius)
+        }
+
+        .gap-row {
+            display: flex;
+            gap: 6px;
+            align-items: center
+        }
+
+        .gap-input {
+            flex: 1;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 5px 8px;
+            color: var(--text);
+            font-size: 11px;
+            font-family: inherit;
+            outline: none;
+            -moz-appearance: textfield
+        }
+
+        .gap-input:focus {
+            border-color: var(--accent)
+        }
+
+        .gap-input::-webkit-inner-spin-button {
+            -webkit-appearance: none
+        }
+
+        .gap-apply {
+            padding: 5px 12px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all .15s
+        }
+
+        .gap-apply:hover {
+            filter: brightness(1.1)
+        }
+
+        .gap-hint {
+            font-size: 9px;
+            color: var(--text3);
+            margin-top: 4px
+        }
+
+        #toolbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 42px;
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 4px;
+            z-index: 40
+        }
+
+        .tb-group {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 0 6px;
+            border-right: 1px solid var(--border);
+            height: 28px
+        }
+
+        .tb-group:last-child {
+            border: none
+        }
+
+        .tb-btn {
+            width: 30px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            border-radius: 5px;
+            cursor: pointer;
+            color: var(--text2);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .12s;
+            position: relative
+        }
+
+        .tb-btn:hover {
+            background: var(--bg4);
+            color: var(--text)
+        }
+
+        .tb-btn.active {
+            background: var(--accent);
+            color: #fff
+        }
+
+        .tb-btn.disabled {
+            opacity: .3;
+            pointer-events: none
+        }
+
+        .tb-sep {
+            width: 1px;
+            height: 20px;
+            background: var(--border);
+            margin: 0 4px
+        }
+
+        #zoomDisplay {
+            font-size: 11px;
+            color: var(--text2);
+            font-weight: 500;
+            min-width: 40px;
+            text-align: center
+        }
+
+        /* ===== MAIN ===== */
+        #mainArea {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg)
+        }
+
+        #canvasArea {
+            flex: 1;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 40px 20px;
+            background: radial-gradient(circle at 50% 50%, #1a1a30, var(--bg))
+        }
+
+        .placeholder {
+            color: var(--text3);
+            text-align: center
+        }
+
+        .placeholder h1 {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text2);
+            margin-bottom: 8px
+        }
+
+        .placeholder p {
+            font-size: 13px;
+            margin-bottom: 4px
+        }
+
+        .placeholder .keys {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .placeholder .key-hint {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 11px;
+            color: var(--text2)
+        }
+
+        .placeholder .key-hint kbd {
+            background: var(--bg4);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            color: var(--accent2);
+            margin-right: 4px
+        }
+
+        #canvasWrapper {
+            position: relative;
+            background: #fff;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .05);
+            border-radius: 2px;
+            transition: box-shadow .2s
+        }
+
+        #canvasWrapper.hidden {
+            display: none
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity .2s
+        }
+
+        .grid-overlay.visible {
+            opacity: 1
+        }
+
+        .frame {
+            position: absolute;
+            background: rgba(240, 240, 245, .95);
+            border: 2px solid #c8c8d8;
+            cursor: move;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            min-width: 8px;
+            min-height: 8px;
+            z-index: 5;
+            transition: box-shadow .15s;
+            border-radius: 2px
+        }
+
+        .frame:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent)
+        }
+
+        .frame.selected {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent), 0 4px 12px var(--accent-glow)
+        }
+
+        .frame.drawing {
+            border: 2px dashed var(--accent);
+            background: rgba(108, 92, 231, .1)
+        }
+
+        .frame-info {
+            font-size: 9px;
+            color: #888;
+            text-align: center;
+            pointer-events: none;
+            line-height: 1.6
+        }
+
+        .frame-info .label {
+            font-weight: 600;
+            font-size: 11px;
+            color: #444;
+            margin-bottom: 1px
+        }
+
+        .frame-info .size {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 10px
+        }
+
+        .frame-info .pos {
+            color: #999;
+            font-size: 9px
+        }
+
+        .resize-handle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border: 2px solid var(--accent);
+            border-radius: 2px;
+            z-index: 20
+        }
+
+        .resize-handle.nw {
+            top: -4px;
+            left: -4px;
+            cursor: nw-resize
+        }
+
+        .resize-handle.ne {
+            top: -4px;
+            right: -4px;
+            cursor: ne-resize
+        }
+
+        .resize-handle.sw {
+            bottom: -4px;
+            left: -4px;
+            cursor: sw-resize
+        }
+
+        .resize-handle.se {
+            bottom: -4px;
+            right: -4px;
+            cursor: se-resize
+        }
+
+        .resize-handle.n {
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: n-resize
+        }
+
+        .resize-handle.s {
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: s-resize
+        }
+
+        .resize-handle.e {
+            right: -4px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: e-resize
+        }
+
+        .resize-handle.w {
+            left: -4px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: w-resize
+        }
+
+        .gap-line {
+            position: absolute;
+            pointer-events: none;
+            z-index: 15
+        }
+
+        .gap-line-h {
+            height: 1px;
+            background: repeating-linear-gradient(to right, var(--red) 0, var(--red) 3px, transparent 3px, transparent 6px)
+        }
+
+        .gap-line-v {
+            width: 1px;
+            background: repeating-linear-gradient(to bottom, var(--red) 0, var(--red) 3px, transparent 3px, transparent 6px)
+        }
+
+        .gap-label {
+            position: absolute;
+            background: var(--red);
+            color: #fff;
+            font-size: 8px;
+            font-weight: 600;
+            padding: 1px 5px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 16;
+            white-space: nowrap
+        }
+
+        .align-guide {
+            position: absolute;
+            pointer-events: none;
+            z-index: 14
+        }
+
+        .align-guide-h {
+            height: 1px;
+            width: 100%;
+            left: 0;
+            background: var(--cyan);
+            opacity: .5
+        }
+
+        .align-guide-v {
+            width: 1px;
+            height: 100%;
+            top: 0;
+            background: var(--cyan);
+            opacity: .5
+        }
+
+        #statusBar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 26px;
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 16px;
+            font-size: 10px;
+            color: var(--text3);
+            z-index: 40
+        }
+
+        #statusBar .status-item {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        #statusBar .status-val {
+            color: var(--text2);
+            font-weight: 500
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green)
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center
+        }
+
+        .modal-overlay.open {
+            display: flex
+        }
+
+        .modal {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            width: 620px;
+            max-width: 92vw;
+            max-height: 85vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5)
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .modal-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text)
+        }
+
+        .modal-close {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: var(--bg3);
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text3);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .15s
+        }
+
+        .modal-close:hover {
+            background: var(--red);
+            color: #fff
+        }
+
+        .modal-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            max-height: calc(85vh - 130px)
+        }
+
+        .modal-body pre {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            font-size: 12px;
+            color: var(--green);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-family: 'Fira Code', 'SF Mono', 'Consolas', monospace;
+            line-height: 1.6
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end
+        }
+
+        .modal-footer button {
+            padding: 8px 20px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all .15s
+        }
+
+        .import-preview {
+            text-align: center;
+            padding: 10px 0
+        }
+
+        .import-preview img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px
+        }
+
+        .import-info {
+            font-size: 12px;
+            color: var(--text2);
+            margin-bottom: 8px
+        }
+
+        .import-stats {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 8px
+        }
+
+        .import-stat {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 14px;
+            text-align: center
+        }
+
+        .import-stat .stat-val {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent)
+        }
+
+        .import-stat .stat-label {
+            font-size: 9px;
+            color: var(--text3);
+            margin-top: 2px
+        }
+
+        #toast {
+            position: fixed;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: var(--radius);
+            font-size: 12px;
+            font-weight: 500;
+            z-index: 2000;
+            opacity: 0;
+            transition: all .3s;
+            pointer-events: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .3)
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        #toast.success {
+            border-color: var(--green);
+            background: rgba(46, 213, 115, .1)
+        }
+
+        #toast.error {
+            border-color: var(--red);
+            background: rgba(255, 107, 107, .1)
+        }
+
+        #contextMenu {
+            display: none;
+            position: fixed;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 4px;
+            min-width: 180px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .4);
+            z-index: 500
+        }
+
+        #contextMenu.open {
+            display: block
+        }
+
+        .ctx-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text2);
+            transition: all .1s
+        }
+
+        .ctx-item:hover {
+            background: var(--accent);
+            color: #fff
+        }
+
+        .ctx-item .ctx-shortcut {
+            margin-left: auto;
+            font-size: 9px;
+            color: var(--text3)
+        }
+
+        .ctx-item:hover .ctx-shortcut {
+            color: rgba(255, 255, 255, .6)
+        }
+
+        .ctx-sep {
+            height: 1px;
+            background: var(--border);
+            margin: 4px 8px
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border2)
+        }
+
+        .edit-label-input {
+            background: #fff;
+            border: 2px solid var(--accent);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 11px;
+            width: 80px;
+            text-align: center;
+            outline: none;
+            font-family: inherit
+        }
+
+        .shape-selector { margin-top: 6px }
+        .shape-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 4px }
+        .shape-btn { padding: 6px 2px; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; color: var(--text3); font-size: 16px; cursor: pointer; text-align: center; transition: all .15s; font-family: inherit }
+        .shape-btn:hover { background: var(--bg3); border-color: var(--accent); color: var(--text) }
+        .shape-btn.active { background: var(--accent); color: #fff; border-color: var(--accent) }
+        .shape-btn .shape-name { display: block; font-size: 8px; margin-top: 1px; line-height: 1 }
+
+        .rotation-handle { position: absolute; width: 12px; height: 12px; background: var(--accent); border: 2px solid #fff; border-radius: 50%; cursor: grab; z-index: 25; transform: translate(-50%, -50%); box-shadow: 0 1px 4px rgba(0,0,0,.3) }
+        .rotation-line { position: absolute; width: 1px; background: var(--accent); z-index: 24; pointer-events: none; opacity: 0.5 }
+
+        .marquee-rect { position: absolute; border: 1px dashed var(--accent); background: rgba(108,92,231,0.08); pointer-events: none; z-index: 30 }
+
+        .pattern-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px }
+        .pattern-label { font-size: 11px; color: var(--text2); min-width: 55px }
+        .pattern-input { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 6px 8px; color: var(--text); font-size: 12px; font-family: inherit; outline: none }
+        .pattern-input:focus { border-color: var(--accent) }
+        .pattern-preview { margin-top: 8px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; text-align: center }
+        .pattern-preview canvas { max-width: 100%; border-radius: 4px }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">C</div>
+            <div>
+                <h2>Template Designer</h2><small>Collage Layout Tool</small>
+            </div>
+        </div>
+        <div class="sidebar-scroll">
+            <div class="sb-section">
+                <div class="sb-section-title">Canvas <span class="badge" id="ratioBadge" style="display:none">-</span>
+                </div>
+                <button class="sb-btn" onclick="toggleRatioGrid()"><span class="icon">&#9633;</span>Select Ratio<span
+                        class="shortcut">R</span></button>
+                <div id="ratioGrid"></div>
+            </div>
+            <div class="sb-section">
+                <div class="sb-section-title">Tools</div>
+                <button class="sb-btn active" id="drawToolBtn" onclick="setTool('draw')"><span
+                        class="icon">&#9998;</span>Draw
+                    Frame<span class="shortcut">D</span></button>
+                <button class="sb-btn" id="selectToolBtn" onclick="setTool('select')"><span
+                        class="icon">&#9995;</span>Select /
+                    Move<span class="shortcut">V</span></button>
+                <div class="shape-selector">
+                    <div class="sb-section-title" style="margin-top:6px">Shape Type</div>
+                    <div class="shape-grid" id="shapeGrid">
+                        <button class="shape-btn active" onclick="setShape('rect')" data-shape="rect">&#9645;<span class="shape-name">Rect</span></button>
+                        <button class="shape-btn" onclick="setShape('circle')" data-shape="circle">&#9679;<span class="shape-name">Circle</span></button>
+                        <button class="shape-btn" onclick="setShape('ellipse')" data-shape="ellipse">&#11044;<span class="shape-name">Ellipse</span></button>
+                        <button class="shape-btn" onclick="setShape('triangle-up')" data-shape="triangle-up">&#9650;<span class="shape-name">Tri Up</span></button>
+                        <button class="shape-btn" onclick="setShape('triangle-down')" data-shape="triangle-down">&#9660;<span class="shape-name">Tri Dn</span></button>
+                        <button class="shape-btn" onclick="setShape('triangle-left')" data-shape="triangle-left">&#9664;<span class="shape-name">Tri L</span></button>
+                        <button class="shape-btn" onclick="setShape('triangle-right')" data-shape="triangle-right">&#9654;<span class="shape-name">Tri R</span></button>
+                        <button class="shape-btn" onclick="setShape('diamond')" data-shape="diamond">&#9670;<span class="shape-name">Diamond</span></button>
+                        <button class="shape-btn" onclick="setShape('pentagon')" data-shape="pentagon">&#11039;<span class="shape-name">Penta</span></button>
+                        <button class="shape-btn" onclick="setShape('hexagon')" data-shape="hexagon">&#11042;<span class="shape-name">Hexa</span></button>
+                        <button class="shape-btn" onclick="setShape('star')" data-shape="star">&#9733;<span class="shape-name">Star</span></button>
+                        <button class="shape-btn" onclick="setShape('heart')" data-shape="heart">&#9829;<span class="shape-name">Heart</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="sb-section">
+                <div class="sb-section-title">Options</div>
+                <button class="sb-btn" id="snapBtn" onclick="toggleSnap()"><span class="icon">&#9768;</span>Snap to
+                    Grid<span class="shortcut" id="snapLabel">ON</span></button>
+                <button class="sb-btn" id="gridBtn" onclick="toggleGrid()"><span class="icon">#</span>Show Grid<span
+                        class="shortcut" id="gridLabel">OFF</span></button>
+                <button class="sb-btn" id="gapBtn" onclick="toggleGapView()"><span class="icon">&#8596;</span>Show
+                    Gaps<span class="shortcut" id="gapLabel">ON</span></button>
+            </div>
+            <div class="sb-section">
+                <div class="sb-section-title">Frames <span class="badge" id="frameCountBadge">0</span></div>
+                <div id="frameList"></div>
+            </div>
+            <div class="sb-section" id="propsSection">
+                <div class="sb-section-title">Properties <span
+                        style="font-size:8px;color:var(--text3);font-weight:400;letter-spacing:0">% &amp; px</span>
+                </div>
+                <div id="propsPanel">
+                    <div style="font-size:11px;color:var(--text3);text-align:center;padding:10px 0">Select a frame to
+                        edit</div>
+                </div>
+            </div>
+            <div class="sb-section">
+                <div class="sb-section-title">Set Gap</div>
+                <div class="gap-section">
+                    <div class="gap-row">
+                        <input type="number" class="gap-input" id="gapInput" value="3" min="0" max="50" step="0.5"
+                            placeholder="Gap %">
+                        <span style="font-size:10px;color:var(--text3)">%</span>
+                        <button class="gap-apply" onclick="setGapBetween()">Apply</button>
+                    </div>
+                    <div class="gap-hint">Select 2+ frames (Shift+click), then apply gap</div>
+                </div>
+            </div>
+            <div class="sb-section">
+                <div class="sb-section-title">Actions</div>
+                <button class="sb-action-btn btn-primary" onclick="exportTemplate()">Export Template</button>
+                <button class="sb-action-btn btn-import" onclick="importTemplate()">&#128247; Import Template
+                    Image</button>
+                <button class="sb-action-btn btn-secondary" onclick="openPatternFill()">&#9638; Pattern Fill Canvas</button>
+                <button class="sb-action-btn btn-secondary" onclick="duplicateSelected()">Duplicate Frame</button>
+                <button class="sb-action-btn btn-danger" onclick="deleteSelectedFrame()">Delete Selected</button>
+                <button class="sb-action-btn btn-secondary" onclick="clearAllFrames()">Clear All</button>
+            </div>
+        </div>
+    </div>
+    <!-- MAIN -->
+    <div id="mainArea">
+        <div id="toolbar">
+            <div class="tb-group">
+                <button class="tb-btn disabled" onclick="undo()" id="undoBtn" title="Undo">&#8630;</button>
+                <button class="tb-btn disabled" onclick="redo()" id="redoBtn" title="Redo">&#8631;</button>
+            </div>
+            <div class="tb-group">
+                <button class="tb-btn active" onclick="setTool('draw')" id="tbDraw" title="Draw">&#9998;</button>
+                <button class="tb-btn" onclick="setTool('select')" id="tbSelect" title="Select">&#9995;</button>
+            </div>
+            <div class="tb-group">
+                <button class="tb-btn" onclick="duplicateSelected()" title="Duplicate">&#10064;</button>
+                <button class="tb-btn" onclick="copyFrame()" title="Copy">C</button>
+                <button class="tb-btn" onclick="pasteFrame()" title="Paste">P</button>
+            </div>
+            <div class="tb-group">
+                <button class="tb-btn" onclick="alignFrames('left')" title="Align Left">&#8676;</button>
+                <button class="tb-btn" onclick="alignFrames('centerH')" title="Center H">&#8596;</button>
+                <button class="tb-btn" onclick="alignFrames('right')" title="Align Right">&#8677;</button>
+                <div class="tb-sep"></div>
+                <button class="tb-btn" onclick="alignFrames('top')" title="Align Top">&#8673;</button>
+                <button class="tb-btn" onclick="alignFrames('centerV')" title="Center V">&#8597;</button>
+                <button class="tb-btn" onclick="alignFrames('bottom')" title="Align Bottom">&#8675;</button>
+            </div>
+            <div class="tb-group">
+                <button class="tb-btn" onclick="distributeFrames('h')" title="Distribute H">&#9783;</button>
+                <button class="tb-btn" onclick="distributeFrames('v')" title="Distribute V">&#9781;</button>
+            </div>
+            <div class="tb-group">
+                <button class="tb-btn" onclick="rotateSelected(-15)" title="Rotate Left 15°">&#8634;</button>
+                <button class="tb-btn" onclick="rotateSelected(15)" title="Rotate Right 15°">&#8635;</button>
+            </div>
+            <div class="tb-group">
+                <button class="tb-btn" onclick="bringForward()" title="Bring Forward">&#8679;</button>
+                <button class="tb-btn" onclick="sendBackward()" title="Send Backward">&#8681;</button>
+            </div>
+            <div style="flex:1"></div>
+            <div class="tb-group" style="border:none">
+                <button class="tb-btn" onclick="zoomOut()" title="Zoom Out">-</button>
+                <span id="zoomDisplay">100%</span>
+                <button class="tb-btn" onclick="zoomIn()" title="Zoom In">+</button>
+                <button class="tb-btn" onclick="zoomFit()" title="Fit">&#9635;</button>
+            </div>
+        </div>
+        <div id="canvasArea">
+            <div class="placeholder" id="placeholder">
+                <h1>Collage Template Designer</h1>
+                <p>Select a canvas ratio to begin designing</p>
+                <div class="keys">
+                    <div class="key-hint"><kbd>R</kbd> Select Ratio</div>
+                    <div class="key-hint"><kbd>D</kbd> Draw Mode</div>
+                    <div class="key-hint"><kbd>V</kbd> Select Mode</div>
+                    <div class="key-hint"><kbd>Ctrl+D</kbd> Duplicate</div>
+                    <div class="key-hint"><kbd>Ctrl+C/V</kbd> Copy/Paste</div>
+                    <div class="key-hint"><kbd>Ctrl+Z/Y</kbd> Undo/Redo</div>
+                </div>
+            </div>
+            <div id="canvasWrapper" class="hidden">
+                <div class="grid-overlay" id="gridOverlay"></div>
+            </div>
+        </div>
+        <div id="statusBar">
+            <div class="status-item">
+                <div class="status-dot"></div><span class="status-val" id="stRatio">No canvas</span>
+            </div>
+            <div class="status-item">Frames: <span class="status-val" id="stFrames">0</span></div>
+            <div class="status-item">Tool: <span class="status-val" id="stTool">Draw</span></div>
+            <div class="status-item">Mouse: <span class="status-val" id="stMouse">-</span></div>
+            <div class="status-item">Snap: <span class="status-val" id="stSnap">ON</span></div>
+            <div style="flex:1"></div>
+            <div class="status-item"><span class="status-val" id="stZoom">100%</span></div>
+        </div>
+    </div>
+    <!-- EXPORT MODAL -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Export Template Code</h3><button class="modal-close" onclick="closeExportModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <pre id="exportCode"></pre>
+            </div>
+            <div class="modal-footer">
+                <button class="sb-action-btn btn-secondary" onclick="closeExportModal()"
+                    style="width:auto">Cancel</button>
+                <button class="sb-action-btn btn-primary" onclick="copyCode()" style="width:auto">Copy to
+                    Clipboard</button>
+            </div>
+        </div>
+    </div>
+    <!-- CONTEXT MENU -->
+    <div class="modal-overlay" id="importModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Import Template from Image</h3><button class="modal-close"
+                    onclick="closeImportModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="importPreview" class="import-preview">
+                    <p style="color:var(--text3)">Analyzing...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="sb-action-btn btn-secondary" onclick="closeImportModal()"
+                    style="width:auto">Cancel</button>
+                <button class="sb-action-btn btn-primary" onclick="applyImport()" id="applyImportBtn"
+                    style="width:auto;display:none">Apply Template</button>
+            </div>
+        </div>
+    </div>
+    <!-- PATTERN FILL MODAL -->
+    <div class="modal-overlay" id="patternModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Pattern Fill Canvas</h3><button class="modal-close" onclick="closePatternModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="pattern-row"><span class="pattern-label">Shape:</span><select class="pattern-input" id="patternShape"><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="ellipse">Ellipse</option><option value="triangle-up">Triangle Up</option><option value="triangle-down">Triangle Down</option><option value="diamond">Diamond</option><option value="pentagon">Pentagon</option><option value="hexagon">Hexagon</option><option value="star">Star</option><option value="heart">Heart</option></select></div>
+                <div class="pattern-row"><span class="pattern-label">Columns:</span><input class="pattern-input" type="number" id="patternCols" value="3" min="1" max="20"></div>
+                <div class="pattern-row"><span class="pattern-label">Rows:</span><input class="pattern-input" type="number" id="patternRows" value="3" min="1" max="20"></div>
+                <div class="pattern-row"><span class="pattern-label">Gap %:</span><input class="pattern-input" type="number" id="patternGap" value="2" min="0" max="20" step="0.5"></div>
+                <div class="pattern-row"><span class="pattern-label">Padding %:</span><input class="pattern-input" type="number" id="patternPad" value="2" min="0" max="20" step="0.5"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="sb-action-btn btn-secondary" onclick="closePatternModal()" style="width:auto">Cancel</button>
+                <button class="sb-action-btn btn-primary" onclick="applyPatternFill()" style="width:auto">Fill Canvas</button>
+            </div>
+        </div>
+    </div>
+    <div id="contextMenu">
+        <div class="ctx-item" onclick="duplicateSelected()">Duplicate<span class="ctx-shortcut">Ctrl+D</span></div>
+        <div class="ctx-item" onclick="copyFrame()">Copy<span class="ctx-shortcut">Ctrl+C</span></div>
+        <div class="ctx-item" onclick="pasteFrame()">Paste<span class="ctx-shortcut">Ctrl+V</span></div>
+        <div class="ctx-sep"></div>
+        <div class="ctx-item" onclick="rotateSelected(-15)">Rotate -15&deg;</div>
+        <div class="ctx-item" onclick="rotateSelected(15)">Rotate +15&deg;</div>
+        <div class="ctx-sep"></div>
+        <div class="ctx-item" onclick="bringForward()">Bring Forward</div>
+        <div class="ctx-item" onclick="sendBackward()">Send Backward</div>
+        <div class="ctx-sep"></div>
+        <div class="ctx-item" onclick="alignFrames('centerH')">Center Horizontal</div>
+        <div class="ctx-item" onclick="alignFrames('centerV')">Center Vertical</div>
+        <div class="ctx-sep"></div>
+        <div class="ctx-item" onclick="deleteSelectedFrame()" style="color:var(--red)">Delete<span
+                class="ctx-shortcut">Del</span></div>
+    </div>
+    <div id="toast"></div>
+    <input type="file" id="templateFileInput" accept="image/*" style="display:none" onchange="handleTemplateFile(this)">
+    <script>
+        const RATIOS = [[1, 1], [1, 2], [2, 1], [3, 2], [2, 3], [3, 4], [4, 3], [4, 5], [5, 4], [5, 7], [7, 5], [9, 16], [16, 9]];
+        let canvasRatio = null, frames = [], selectedFrameId = null, multiSelected = new Set(), currentTool = 'draw', frameCounter = 0;
+        let isDragging = false, isDrawing = false, isResizing = false, isRotating = false, isMarquee = false, resizeDir = '';
+        let dragStart = null, drawStart = null, drawingFrame = null, clipboard = null, zoomLevel = 1;
+        let snapEnabled = true, gridVisible = false, gapViewEnabled = true;
+        let currentShape = 'rect', marqueeStart = null;
+        const SNAP_T = 1.0;
+        let undoStack = [], redoStack = [], pendingImport = null, importedTextAreas = [];
+        function saveState() { undoStack.push(JSON.stringify(frames)); if (undoStack.length > 50) undoStack.shift(); redoStack = []; updateUndoBtns() }
+        function undo() { if (!undoStack.length) return; redoStack.push(JSON.stringify(frames)); frames = JSON.parse(undoStack.pop()); selectedFrameId = null; multiSelected.clear(); fullRefresh(); toast('Undo', '') }
+        function redo() { if (!redoStack.length) return; undoStack.push(JSON.stringify(frames)); frames = JSON.parse(redoStack.pop()); selectedFrameId = null; multiSelected.clear(); fullRefresh(); toast('Redo', '') }
+        function updateUndoBtns() { document.getElementById('undoBtn').classList.toggle('disabled', !undoStack.length); document.getElementById('redoBtn').classList.toggle('disabled', !redoStack.length) }
+        function init() { buildRatioGrid(); setTool('draw'); updateUndoBtns() }
+        // Shape type management
+        function setShape(s) { currentShape = s; document.querySelectorAll('.shape-btn').forEach(b => b.classList.toggle('active', b.dataset.shape === s)); toast('Shape: ' + s, '') }
+        function getClipPath(shape) {
+            switch(shape) {
+                case 'circle': return 'circle(50% at 50% 50%)';
+                case 'ellipse': return 'ellipse(50% 45% at 50% 50%)';
+                case 'triangle-up': return 'polygon(50% 0%, 100% 100%, 0% 100%)';
+                case 'triangle-down': return 'polygon(0% 0%, 100% 0%, 50% 100%)';
+                case 'triangle-left': return 'polygon(0% 50%, 100% 0%, 100% 100%)';
+                case 'triangle-right': return 'polygon(0% 0%, 100% 50%, 0% 100%)';
+                case 'diamond': return 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)';
+                case 'pentagon': return 'polygon(50% 0%, 100% 38%, 81% 100%, 19% 100%, 0% 38%)';
+                case 'hexagon': return 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)';
+                case 'star': return 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+                case 'heart': return 'polygon(50% 15%, 60% 0%, 80% 0%, 100% 15%, 100% 40%, 50% 100%, 0% 40%, 0% 15%, 20% 0%, 40% 0%)';
+                default: return null;
+            }
+        }
+        function buildRatioGrid() { const g = document.getElementById('ratioGrid'); g.innerHTML = ''; RATIOS.forEach(([w, h]) => { const b = document.createElement('button'); b.className = 'ratio-btn'; b.textContent = w + ':' + h; b.onclick = () => selectRatio(w, h); g.appendChild(b) }) }
+        function toggleRatioGrid() { document.getElementById('ratioGrid').classList.toggle('open') }
+        function selectRatio(w, h, skipConfirm) {
+            if (!skipConfirm && canvasRatio && frames.length > 0 && !confirm('Ratio change karega to frames clear ho jayenge. Continue?')) return;
+            canvasRatio = { w, h }; document.querySelectorAll('.ratio-btn').forEach(b => b.classList.toggle('selected', b.textContent === w + ':' + h));
+            document.getElementById('ratioBadge').style.display = 'inline'; document.getElementById('ratioBadge').textContent = w + ':' + h;
+            document.getElementById('stRatio').textContent = w + ':' + h;
+            frames = []; frameCounter = 0; selectedFrameId = null; multiSelected.clear(); undoStack = []; redoStack = []; updateUndoBtns();
+            zoomFit(); document.getElementById('placeholder').style.display = 'none';
+            document.getElementById('canvasWrapper').classList.remove('hidden'); renderCanvas(); fullRefresh(); toast('Canvas: ' + w + ':' + h, 'success');
+        }
+        function zoomIn() { zoomLevel = Math.min(3, zoomLevel + 0.1); applyZoom() }
+        function zoomOut() { zoomLevel = Math.max(0.2, zoomLevel - 0.1); applyZoom() }
+        function zoomFit() { zoomLevel = 1; applyZoom() }
+        function applyZoom() { const p = Math.round(zoomLevel * 100); document.getElementById('zoomDisplay').textContent = p + '%'; document.getElementById('stZoom').textContent = p + '%'; renderCanvas() }
+        function toggleSnap() { snapEnabled = !snapEnabled; document.getElementById('snapLabel').textContent = snapEnabled ? 'ON' : 'OFF'; document.getElementById('snapBtn').classList.toggle('active', snapEnabled); document.getElementById('stSnap').textContent = snapEnabled ? 'ON' : 'OFF' }
+        function toggleGrid() { gridVisible = !gridVisible; document.getElementById('gridLabel').textContent = gridVisible ? 'ON' : 'OFF'; document.getElementById('gridBtn').classList.toggle('active', gridVisible); document.getElementById('gridOverlay').classList.toggle('visible', gridVisible); drawGrid() }
+        function toggleGapView() { gapViewEnabled = !gapViewEnabled; document.getElementById('gapLabel').textContent = gapViewEnabled ? 'ON' : 'OFF'; document.getElementById('gapBtn').classList.toggle('active', gapViewEnabled); renderCanvas() }
+        function drawGrid() {
+            const ov = document.getElementById('gridOverlay'); if (!gridVisible || !canvasRatio) { ov.innerHTML = ''; return }
+            const wr = document.getElementById('canvasWrapper'); const cw = parseFloat(wr.style.width), ch = parseFloat(wr.style.height);
+            let s = '<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">';
+            for (let i = 10; i < 100; i += 10) {
+                const x = i / 100 * cw, y = i / 100 * ch, op = i % 50 === 0 ? 0.5 : 0.2;
+                s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + ch + '" stroke="#4a90d9" stroke-width="' + (i % 50 === 0 ? 1 : 0.5) + '" opacity="' + op + '"/>';
+                s += '<line x1="0" y1="' + y + '" x2="' + cw + '" y2="' + y + '" stroke="#4a90d9" stroke-width="' + (i % 50 === 0 ? 1 : 0.5) + '" opacity="' + op + '"/>';
+            } s += '</svg>'; ov.innerHTML = s;
+        }
+        // Scale path() clip-path from 0-100 coordinates to actual pixel dimensions
+        function _scalePathClip(pathStr, pw, ph) {
+            // Extract the path data from path("...") or path('...')
+            var match = pathStr.match(/path\(["'](.+?)["']\)/);
+            if (!match) return pathStr;
+            var pathData = match[1];
+            // Replace all coordinate pairs: M/L commands followed by numbers
+            var scaled = pathData.replace(/([ML])(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)/g, function(m, cmd, x, y) {
+                var sx = Math.round(parseFloat(x) / 100 * pw * 100) / 100;
+                var sy = Math.round(parseFloat(y) / 100 * ph * 100) / 100;
+                return cmd + sx + ',' + sy;
+            });
+            return 'path("' + scaled + '")';
+        }
+        function renderCanvas() {
+            const wr = document.getElementById('canvasWrapper'); if (!canvasRatio) { wr.classList.add('hidden'); return }
+            wr.classList.remove('hidden'); const area = document.getElementById('canvasArea');
+            const mW = area.clientWidth - 60, mH = area.clientHeight - 80, ratio = canvasRatio.w / canvasRatio.h;
+            let cw, ch; if (mW / mH > ratio) { ch = mH * zoomLevel; cw = ch * ratio } else { cw = mW * zoomLevel; ch = cw / ratio }
+            wr.style.width = cw + 'px'; wr.style.height = ch + 'px'; renderFrames(wr, cw, ch); if (gridVisible) drawGrid();
+        }
+        function renderFrames(wr, cw, ch) {
+            wr.querySelectorAll('.frame,.gap-line,.gap-label,.align-guide').forEach(e => e.remove());
+            frames.forEach(f => {
+                const isSel = f.id === selectedFrameId || multiSelected.has(f.id);
+                const d = document.createElement('div'); d.className = 'frame' + (isSel ? ' selected' : '');
+                d.style.left = (f.x / 100 * cw) + 'px'; d.style.top = (f.y / 100 * ch) + 'px'; d.style.width = (f.w / 100 * cw) + 'px'; d.style.height = (f.h / 100 * ch) + 'px';
+                if (f.rotation) { d.style.transform = 'rotate(' + f.rotation + 'deg)'; d.style.transformOrigin = 'center center'; }
+                if (f.color && !isSel) d.style.borderColor = f.color; d.dataset.id = f.id;
+                if (f.clipPath) {
+                    var sv = document.createElement('div');
+                    var cpVal = f.clipPath;
+                    // For path() clip-paths, scale 0-100 coordinates to actual pixel size
+                    if (cpVal.startsWith('path(')) {
+                        var pw = f.w / 100 * cw, ph = f.h / 100 * ch;
+                        cpVal = _scalePathClip(cpVal, pw, ph);
+                    }
+                    sv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;clip-path:' + cpVal + ';background:rgba(240,240,245,0.95);pointer-events:none;z-index:0;';
+                    d.appendChild(sv);
+                    d.style.background = 'transparent';
+                    d.style.border = '1px dashed ' + (isSel ? 'var(--accent)' : (f.color || '#c8c8d8'));
+                }
+                const info = document.createElement('div'); info.className = 'frame-info'; info.style.position = 'relative'; info.style.zIndex = '2';
+                info.innerHTML = '<div class="label">' + f.label + '</div><div class="size">' + rn(f.w) + '% x ' + rn(f.h) + '%</div><div class="pos">X:' + rn(f.x) + '% Y:' + rn(f.y) + '%</div>' + (f.rotation ? '<div class="pos">Rot: ' + f.rotation + '°</div>' : '') + (f.clipPath ? '<div class="pos" style="color:#e84393;font-size:8px">' + (f.shapeType === 'heart' ? 'Heart' : f.shapeType === 'path' ? 'Path' : f.clipPath.startsWith('circle') ? 'Circle' : f.clipPath.startsWith('ellipse') ? 'Ellipse' : 'Polygon') + '</div>' : '');
+                d.appendChild(info);
+                if (isSel) {
+                    ['nw', 'ne', 'sw', 'se', 'n', 's', 'e', 'w'].forEach(dir => {
+                        const h = document.createElement('div'); h.className = 'resize-handle ' + dir; h.dataset.dir = dir;
+                        h.addEventListener('mousedown', e => { e.stopPropagation(); startResize(e, f.id, dir) }); d.appendChild(h);
+                    });
+                    // Rotation handle - circle above the frame
+                    const rh = document.createElement('div'); rh.className = 'rotation-handle';
+                    rh.style.left = '50%'; rh.style.top = '-20px'; rh.title = 'Drag to rotate';
+                    rh.addEventListener('mousedown', e => startRotate(e, f.id)); d.appendChild(rh);
+                    const rl = document.createElement('div'); rl.className = 'rotation-line';
+                    rl.style.left = '50%'; rl.style.top = '-14px'; rl.style.height = '14px'; rl.style.transform = 'translateX(-50%)';
+                    d.appendChild(rl);
+                }
+                d.addEventListener('mousedown', e => {
+                    if (e.target.classList.contains('resize-handle') || e.target.classList.contains('rotation-handle')) return; e.stopPropagation();
+                    if (e.shiftKey) { if (multiSelected.has(f.id)) { multiSelected.delete(f.id); if (selectedFrameId === f.id) selectedFrameId = null } else { multiSelected.add(f.id); if (selectedFrameId) multiSelected.add(selectedFrameId); selectedFrameId = f.id } renderCanvas(); updateFrameList(); updateProps(); return }
+                    // If clicking a frame that's already in multiSelected, drag the whole group
+                    if (multiSelected.has(f.id) && multiSelected.size > 1) { selectedFrameId = f.id; startGroupDrag(e, f.id); return }
+                    multiSelected.clear(); selectFrame(f.id); startDrag(e, f.id);
+                });
+                d.addEventListener('dblclick', e => { e.stopPropagation(); editLabel(f.id, d) });
+                d.addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation(); selectFrame(f.id); showCtx(e) });
+                wr.appendChild(d);
+            });
+            if (gapViewEnabled && selectedFrameId) showGaps(wr, cw, ch);
+            if (selectedFrameId) showAlignGuides(wr, cw, ch);
+            document.getElementById('stFrames').textContent = frames.length; document.getElementById('frameCountBadge').textContent = frames.length;
+        }
+        function setTool(t) {
+            currentTool = t;
+            document.getElementById('drawToolBtn').classList.toggle('active', t === 'draw'); document.getElementById('selectToolBtn').classList.toggle('active', t === 'select');
+            document.getElementById('tbDraw').classList.toggle('active', t === 'draw'); document.getElementById('tbSelect').classList.toggle('active', t === 'select');
+            document.getElementById('stTool').textContent = t === 'draw' ? 'Draw' : 'Select'; document.getElementById('canvasWrapper').style.cursor = t === 'draw' ? 'crosshair' : 'default';
+        }
+        // Drawing
+        document.getElementById('canvasWrapper').addEventListener('mousedown', e => {
+            if (!canvasRatio) return;
+            if (e.target !== document.getElementById('canvasWrapper') && !e.target.classList.contains('grid-overlay') && !e.target.closest('svg')) return;
+            if (currentTool === 'draw') startDrawing(e); else { startMarquee(e) }
+        });
+        document.addEventListener('mousemove', e => { updateMouse(e); if (isDrawing) contDrawing(e); if (isDragging) contDrag(e); if (isResizing) contResize(e); if (isRotating) contRotate(e); if (isMarquee) contMarquee(e) });
+        document.addEventListener('mouseup', () => { if (isDrawing) endDrawing(); if (isDragging) endDrag(); if (isResizing) endResize(); if (isRotating) endRotate(); if (isMarquee) endMarquee() });
+        function gRect() { return document.getElementById('canvasWrapper').getBoundingClientRect() }
+        function px2p(px, t) { return px / t * 100 }
+        const COLORS = ['#6c5ce7', '#00b894', '#e17055', '#0984e3', '#fdcb6e', '#e84393', '#00cec9', '#636e72', '#d63031', '#a29bfe'];
+        function nColor() { return COLORS[frameCounter % COLORS.length] }
+        function startDrawing(e) { const r = gRect(); isDrawing = true; drawStart = { x: px2p(e.clientX - r.left, r.width), y: px2p(e.clientY - r.top, r.height) }; frameCounter++; const cp = getClipPath(currentShape); drawingFrame = { id: 'f' + frameCounter, x: drawStart.x, y: drawStart.y, w: 0, h: 0, label: 'Photo ' + frameCounter, color: nColor(), rotation: 0 }; if (cp) { drawingFrame.clipPath = cp; drawingFrame.shapeType = currentShape; } }
+        function contDrawing(e) {
+            const r = gRect(); let cx = clamp(px2p(e.clientX - r.left, r.width), 0, 100), cy = clamp(px2p(e.clientY - r.top, r.height), 0, 100);
+            drawingFrame.x = Math.min(drawStart.x, cx); drawingFrame.y = Math.min(drawStart.y, cy); drawingFrame.w = Math.abs(cx - drawStart.x); drawingFrame.h = Math.abs(cy - drawStart.y);
+            const wr = document.getElementById('canvasWrapper'); let tmp = wr.querySelector('.frame.drawing');
+            if (!tmp) { tmp = document.createElement('div'); tmp.className = 'frame drawing'; wr.appendChild(tmp) }
+            tmp.style.left = (drawingFrame.x / 100 * r.width) + 'px'; tmp.style.top = (drawingFrame.y / 100 * r.height) + 'px';
+            tmp.style.width = (drawingFrame.w / 100 * r.width) + 'px'; tmp.style.height = (drawingFrame.h / 100 * r.height) + 'px';
+            tmp.innerHTML = '<div class="frame-info"><div class="size">' + rn(drawingFrame.w) + '% x ' + rn(drawingFrame.h) + '%</div></div>';
+        }
+        function endDrawing() {
+            isDrawing = false; const wr = document.getElementById('canvasWrapper'); const tmp = wr.querySelector('.frame.drawing'); if (tmp) tmp.remove();
+            if (drawingFrame.w < 1 || drawingFrame.h < 1) { frameCounter--; drawingFrame = null; return }
+            if (snapEnabled) snapF(drawingFrame); saveState(); frames.push({ ...drawingFrame }); selectedFrameId = drawingFrame.id; multiSelected.clear(); drawingFrame = null; fullRefresh();
+        }
+        function selectFrame(id) { selectedFrameId = id; multiSelected.clear(); renderCanvas(); updateFrameList(); updateProps() }
+        let groupDragData = null;
+        function startDrag(e, id) { const f = frames.find(x => x.id === id); if (!f) return; isDragging = true; groupDragData = null; const r = gRect(); dragStart = { mx: px2p(e.clientX - r.left, r.width), my: px2p(e.clientY - r.top, r.height), fx: f.x, fy: f.y } }
+        function startGroupDrag(e, id) {
+            isDragging = true; const r = gRect();
+            const mx = px2p(e.clientX - r.left, r.width), my = px2p(e.clientY - r.top, r.height);
+            groupDragData = frames.filter(f => multiSelected.has(f.id)).map(f => ({ id: f.id, sx: f.x, sy: f.y }));
+            dragStart = { mx, my };
+        }
+        function contDrag(e) {
+            const r = gRect();
+            const cx = px2p(e.clientX - r.left, r.width), cy = px2p(e.clientY - r.top, r.height);
+            const dx = cx - dragStart.mx, dy = cy - dragStart.my;
+            if (groupDragData) {
+                // Group drag: move all selected frames together
+                groupDragData.forEach(gd => {
+                    const f = frames.find(x => x.id === gd.id); if (!f) return;
+                    f.x = clamp(gd.sx + dx, 0, 100 - f.w); f.y = clamp(gd.sy + dy, 0, 100 - f.h);
+                });
+            } else {
+                const f = frames.find(x => x.id === selectedFrameId); if (!f) return;
+                f.x = clamp(dragStart.fx + dx, 0, 100 - f.w); f.y = clamp(dragStart.fy + dy, 0, 100 - f.h);
+                if (snapEnabled) snapF(f);
+            }
+            renderCanvas(); updateFrameList(); updateProps();
+        }
+        function endDrag() { if (isDragging) { isDragging = false; groupDragData = null; saveState() } }
+        function startResize(e, id, dir) { const f = frames.find(x => x.id === id); if (!f) return; isResizing = true; resizeDir = dir; selectedFrameId = id; const r = gRect(); dragStart = { mx: px2p(e.clientX - r.left, r.width), my: px2p(e.clientY - r.top, r.height), fx: f.x, fy: f.y, fw: f.w, fh: f.h } }
+        function contResize(e) {
+            const f = frames.find(x => x.id === selectedFrameId); if (!f) return; const r = gRect();
+            let cx = clamp(px2p(e.clientX - r.left, r.width), 0, 100), cy = clamp(px2p(e.clientY - r.top, r.height), 0, 100);
+            let dx = cx - dragStart.mx, dy = cy - dragStart.my; const mn = 2;
+            if (resizeDir.includes('e')) { f.w = Math.max(mn, dragStart.fw + dx); if (f.x + f.w > 100) f.w = 100 - f.x }
+            if (resizeDir.includes('w')) { let nx = dragStart.fx + dx, nw = dragStart.fw - dx; if (nx < 0) { nx = 0; nw = dragStart.fx + dragStart.fw } if (nw < mn) { nw = mn; nx = dragStart.fx + dragStart.fw - mn } f.x = nx; f.w = nw }
+            if (resizeDir.includes('s')) { f.h = Math.max(mn, dragStart.fh + dy); if (f.y + f.h > 100) f.h = 100 - f.y }
+            if (resizeDir.includes('n')) { let ny = dragStart.fy + dy, nh = dragStart.fh - dy; if (ny < 0) { ny = 0; nh = dragStart.fy + dragStart.fh } if (nh < mn) { nh = mn; ny = dragStart.fy + dragStart.fh - mn } f.y = ny; f.h = nh }
+            renderCanvas(); updateFrameList(); updateProps();
+        }
+        function endResize() { if (isResizing) { isResizing = false; saveState() } }
+        function snapF(t) {
+            const ot = frames.filter(f => f.id !== t.id);
+            if (Math.abs(t.x) < SNAP_T) t.x = 0; if (Math.abs(t.y) < SNAP_T) t.y = 0;
+            if (Math.abs(t.x + t.w - 100) < SNAP_T) t.x = 100 - t.w; if (Math.abs(t.y + t.h - 100) < SNAP_T) t.y = 100 - t.h;
+            if (Math.abs(t.x + t.w / 2 - 50) < SNAP_T) t.x = 50 - t.w / 2; if (Math.abs(t.y + t.h / 2 - 50) < SNAP_T) t.y = 50 - t.h / 2;
+            ot.forEach(o => {
+                if (Math.abs(t.x - (o.x + o.w)) < SNAP_T) t.x = o.x + o.w; if (Math.abs((t.x + t.w) - o.x) < SNAP_T) t.x = o.x - t.w;
+                if (Math.abs(t.x - o.x) < SNAP_T) t.x = o.x; if (Math.abs((t.x + t.w) - (o.x + o.w)) < SNAP_T) t.x = o.x + o.w - t.w;
+                if (Math.abs(t.y - (o.y + o.h)) < SNAP_T) t.y = o.y + o.h; if (Math.abs((t.y + t.h) - o.y) < SNAP_T) t.y = o.y - t.h;
+                if (Math.abs(t.y - o.y) < SNAP_T) t.y = o.y; if (Math.abs((t.y + t.h) - (o.y + o.h)) < SNAP_T) t.y = o.y + o.h - t.h;
+            });
+        }
+        function showGaps(wr, cw, ch) {
+            const sel = frames.find(f => f.id === selectedFrameId); if (!sel) return;
+            frames.filter(f => f.id !== selectedFrameId).forEach(o => {
+                if (sel.x > o.x + o.w && oY(sel, o)) { const g = sel.x - (o.x + o.w); if (g > 0 && g < 50) gapH(wr, cw, ch, o.x + o.w, sel.x, Math.max(sel.y, o.y), Math.min(sel.y + sel.h, o.y + o.h), g) }
+                if (o.x > sel.x + sel.w && oY(sel, o)) { const g = o.x - (sel.x + sel.w); if (g > 0 && g < 50) gapH(wr, cw, ch, sel.x + sel.w, o.x, Math.max(sel.y, o.y), Math.min(sel.y + sel.h, o.y + o.h), g) }
+                if (sel.y > o.y + o.h && oX(sel, o)) { const g = sel.y - (o.y + o.h); if (g > 0 && g < 50) gapV(wr, cw, ch, o.y + o.h, sel.y, Math.max(sel.x, o.x), Math.min(sel.x + sel.w, o.x + o.w), g) }
+                if (o.y > sel.y + sel.h && oX(sel, o)) { const g = o.y - (sel.y + sel.h); if (g > 0 && g < 50) gapV(wr, cw, ch, sel.y + sel.h, o.y, Math.max(sel.x, o.x), Math.min(sel.x + sel.w, o.x + o.w), g) }
+            });
+            if (sel.x > 0.3) edgeGap(wr, cw, ch, 'h', 0, sel.x, sel.y + sel.h / 2);
+            if (100 - (sel.x + sel.w) > 0.3) edgeGap(wr, cw, ch, 'h', sel.x + sel.w, 100, sel.y + sel.h / 2);
+            if (sel.y > 0.3) edgeGap(wr, cw, ch, 'v', 0, sel.y, sel.x + sel.w / 2);
+            if (100 - (sel.y + sel.h) > 0.3) edgeGap(wr, cw, ch, 'v', sel.y + sel.h, 100, sel.x + sel.w / 2);
+        }
+        function oY(a, b) { return a.y < b.y + b.h && a.y + a.h > b.y }
+        function oX(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x }
+        function gapH(wr, cw, ch, x1, x2, y1, y2, g) { const my = (y1 + y2) / 2; const l = document.createElement('div'); l.className = 'gap-line gap-line-h'; l.style.left = (x1 / 100 * cw) + 'px'; l.style.top = (my / 100 * ch) + 'px'; l.style.width = ((x2 - x1) / 100 * cw) + 'px'; wr.appendChild(l); const lb = document.createElement('div'); lb.className = 'gap-label'; lb.textContent = rn(g) + '%'; lb.style.left = ((x1 + x2) / 2 / 100 * cw - 12) + 'px'; lb.style.top = (my / 100 * ch - 10) + 'px'; wr.appendChild(lb) }
+        function gapV(wr, cw, ch, y1, y2, x1, x2, g) { const mx = (x1 + x2) / 2; const l = document.createElement('div'); l.className = 'gap-line gap-line-v'; l.style.left = (mx / 100 * cw) + 'px'; l.style.top = (y1 / 100 * ch) + 'px'; l.style.height = ((y2 - y1) / 100 * ch) + 'px'; wr.appendChild(l); const lb = document.createElement('div'); lb.className = 'gap-label'; lb.textContent = rn(g) + '%'; lb.style.left = (mx / 100 * cw + 4) + 'px'; lb.style.top = ((y1 + y2) / 2 / 100 * ch - 6) + 'px'; wr.appendChild(lb) }
+        function edgeGap(wr, cw, ch, dir, a, b, mid) {
+            const g = Math.abs(b - a);
+            if (dir === 'h') { const l = document.createElement('div'); l.className = 'gap-line gap-line-h'; l.style.left = (a / 100 * cw) + 'px'; l.style.top = (mid / 100 * ch) + 'px'; l.style.width = ((b - a) / 100 * cw) + 'px'; wr.appendChild(l); const lb = document.createElement('div'); lb.className = 'gap-label'; lb.textContent = rn(g) + '%'; lb.style.left = ((a + b) / 2 / 100 * cw - 12) + 'px'; lb.style.top = (mid / 100 * ch - 10) + 'px'; wr.appendChild(lb) }
+            else { const l = document.createElement('div'); l.className = 'gap-line gap-line-v'; l.style.left = (mid / 100 * cw) + 'px'; l.style.top = (a / 100 * ch) + 'px'; l.style.height = ((b - a) / 100 * ch) + 'px'; wr.appendChild(l); const lb = document.createElement('div'); lb.className = 'gap-label'; lb.textContent = rn(g) + '%'; lb.style.left = (mid / 100 * cw + 4) + 'px'; lb.style.top = ((a + b) / 2 / 100 * ch - 6) + 'px'; wr.appendChild(lb) }
+        }
+        function showAlignGuides(wr, cw, ch) {
+            const sel = frames.find(f => f.id === selectedFrameId); if (!sel) return; const scx = sel.x + sel.w / 2, scy = sel.y + sel.h / 2;
+            frames.filter(f => f.id !== selectedFrameId).forEach(o => {
+                const ocx = o.x + o.w / 2, ocy = o.y + o.h / 2;
+                if (Math.abs(scy - ocy) < 0.8) addG(wr, ch, 'h', scy); if (Math.abs(scx - ocx) < 0.8) addG(wr, cw, 'v', scx);
+                if (Math.abs(sel.y - o.y) < 0.5) addG(wr, ch, 'h', sel.y); if (Math.abs(sel.y + sel.h - (o.y + o.h)) < 0.5) addG(wr, ch, 'h', sel.y + sel.h);
+                if (Math.abs(sel.x - o.x) < 0.5) addG(wr, cw, 'v', sel.x); if (Math.abs(sel.x + sel.w - (o.x + o.w)) < 0.5) addG(wr, cw, 'v', sel.x + sel.w);
+            }); if (Math.abs(scx - 50) < 0.8) addG(wr, cw, 'v', 50); if (Math.abs(scy - 50) < 0.8) addG(wr, ch, 'h', 50);
+        }
+        function addG(wr, sz, dir, pct) { const g = document.createElement('div'); g.className = 'align-guide align-guide-' + (dir === 'h' ? 'h' : 'v'); if (dir === 'h') g.style.top = (pct / 100 * sz) + 'px'; else g.style.left = (pct / 100 * sz) + 'px'; wr.appendChild(g) }
+        // Copy / Paste / Duplicate
+        function copyFrame() {
+            const sel = getSel();
+            if (sel.length === 0) { toast('No frame selected', 'error'); return }
+            if (sel.length === 1) { clipboard = [{ ...sel[0] }]; }
+            else { clipboard = sel.map(f => ({ ...f })); }
+            toast(sel.length + ' frame(s) copied', 'success');
+        }
+        function pasteFrame() {
+            if (!clipboard || !clipboard.length) { toast('Nothing to paste', 'error'); return }
+            if (!canvasRatio) { toast('Select canvas first', 'error'); return }
+            saveState(); multiSelected.clear();
+            const pasted = [];
+            clipboard.forEach(cf => {
+                frameCounter++;
+                const nf = { ...cf, id: 'f' + frameCounter, label: cf.label.replace(/ copy$/, '') + ' copy', x: cf.x + 3, y: cf.y + 3, color: nColor() };
+                nf.x = clamp(nf.x, 0, 100 - nf.w); nf.y = clamp(nf.y, 0, 100 - nf.h);
+                frames.push(nf); pasted.push(nf.id);
+            });
+            if (pasted.length === 1) { selectedFrameId = pasted[0]; }
+            else { pasted.forEach(id => multiSelected.add(id)); selectedFrameId = pasted[0]; }
+            fullRefresh(); toast(pasted.length + ' frame(s) pasted', 'success');
+        }
+        function duplicateSelected() {
+            const sel = getSel();
+            if (sel.length === 0) { toast('No frame selected', 'error'); return }
+            saveState(); multiSelected.clear();
+            const duped = [];
+            sel.forEach(f => {
+                frameCounter++;
+                const nf = { ...f, id: 'f' + frameCounter, label: f.label.replace(/ copy$/, '') + ' copy', x: f.x + 3, y: f.y + 3, color: nColor() };
+                nf.x = clamp(nf.x, 0, 100 - nf.w); nf.y = clamp(nf.y, 0, 100 - nf.h);
+                frames.push(nf); duped.push(nf.id);
+            });
+            if (duped.length === 1) { selectedFrameId = duped[0]; }
+            else { duped.forEach(id => multiSelected.add(id)); selectedFrameId = duped[0]; }
+            fullRefresh(); toast(duped.length + ' frame(s) duplicated', 'success');
+        }
+        // Alignment
+        function getSel() { if (multiSelected.size > 1) return frames.filter(f => multiSelected.has(f.id)); if (selectedFrameId) { const f = frames.find(x => x.id === selectedFrameId); return f ? [f] : [] } return [] }
+        function alignFrames(dir) {
+            const sel = getSel(); if (!sel.length) { toast('Select a frame', 'error'); return } saveState();
+            if (sel.length === 1) { const f = sel[0]; switch (dir) { case 'left': f.x = 0; break; case 'right': f.x = 100 - f.w; break; case 'top': f.y = 0; break; case 'bottom': f.y = 100 - f.h; break; case 'centerH': f.x = 50 - f.w / 2; break; case 'centerV': f.y = 50 - f.h / 2; break } }
+            else {
+                const mX = Math.min(...sel.map(f => f.x)), mR = Math.max(...sel.map(f => f.x + f.w)), mY = Math.min(...sel.map(f => f.y)), mB = Math.max(...sel.map(f => f.y + f.h));
+                sel.forEach(f => { switch (dir) { case 'left': f.x = mX; break; case 'right': f.x = mR - f.w; break; case 'top': f.y = mY; break; case 'bottom': f.y = mB - f.h; break; case 'centerH': f.x = (mX + mR) / 2 - f.w / 2; break; case 'centerV': f.y = (mY + mB) / 2 - f.h / 2; break } })
+            }
+            fullRefresh(); toast('Aligned', 'success');
+        }
+        function distributeFrames(dir) {
+            const sel = getSel(); if (sel.length < 3) { toast('Select 3+ frames (Shift+click)', 'error'); return } saveState();
+            if (dir === 'h') { sel.sort((a, b) => a.x - b.x); const tw = sel.reduce((s, f) => s + f.w, 0), sp = ((sel[sel.length - 1].x + sel[sel.length - 1].w) - sel[0].x - tw) / (sel.length - 1); let cx = sel[0].x; sel.forEach(f => { f.x = cx; cx += f.w + sp }) }
+            else { sel.sort((a, b) => a.y - b.y); const th = sel.reduce((s, f) => s + f.h, 0), sp = ((sel[sel.length - 1].y + sel[sel.length - 1].h) - sel[0].y - th) / (sel.length - 1); let cy = sel[0].y; sel.forEach(f => { f.y = cy; cy += f.h + sp }) }
+            fullRefresh(); toast('Distributed', 'success');
+        }
+        function bringForward() { const i = frames.findIndex(f => f.id === selectedFrameId); if (i < 0 || i >= frames.length - 1) return; saveState();[frames[i], frames[i + 1]] = [frames[i + 1], frames[i]]; fullRefresh() }
+        function sendBackward() { const i = frames.findIndex(f => f.id === selectedFrameId); if (i < 1) return; saveState();[frames[i], frames[i - 1]] = [frames[i - 1], frames[i]]; fullRefresh() }
+        // ===== ROTATION =====
+        function rotateSelected(deg) {
+            const sel = getSel();
+            if (sel.length === 0) { toast('No frame selected', 'error'); return }
+            saveState();
+            sel.forEach(f => { f.rotation = ((f.rotation || 0) + deg) % 360; if (f.rotation < 0) f.rotation += 360; if (f.rotation === 360) f.rotation = 0; });
+            fullRefresh(); toast('Rotated ' + deg + '°', 'success');
+        }
+        function startRotate(e, id) {
+            e.stopPropagation(); isRotating = true; selectedFrameId = id;
+            const f = frames.find(x => x.id === id); if (!f) return;
+            const r = gRect();
+            const fcx = (f.x + f.w / 2) / 100 * r.width + r.left;
+            const fcy = (f.y + f.h / 2) / 100 * r.height + r.top;
+            dragStart = { fcx, fcy, startAngle: f.rotation || 0, mouseAngle: Math.atan2(e.clientY - fcy, e.clientX - fcx) * 180 / Math.PI };
+        }
+        function contRotate(e) {
+            const f = frames.find(x => x.id === selectedFrameId); if (!f || !dragStart) return;
+            const angle = Math.atan2(e.clientY - dragStart.fcy, e.clientX - dragStart.fcx) * 180 / Math.PI;
+            let newRot = dragStart.startAngle + (angle - dragStart.mouseAngle);
+            // Snap to 15 degree increments when not holding shift
+            if (!e.shiftKey) newRot = Math.round(newRot / 15) * 15;
+            f.rotation = ((newRot % 360) + 360) % 360; if (f.rotation === 360) f.rotation = 0;
+            renderCanvas(); updateProps();
+        }
+        function endRotate() { if (isRotating) { isRotating = false; saveState() } }
+        // ===== MARQUEE SELECTION =====
+        function startMarquee(e) {
+            const r = gRect();
+            marqueeStart = { x: px2p(e.clientX - r.left, r.width), y: px2p(e.clientY - r.top, r.height), mx: e.clientX, my: e.clientY };
+            isMarquee = true; selectedFrameId = null; multiSelected.clear();
+        }
+        function contMarquee(e) {
+            if (!marqueeStart) return;
+            const r = gRect();
+            const cx = px2p(e.clientX - r.left, r.width), cy = px2p(e.clientY - r.top, r.height);
+            const mx = Math.min(marqueeStart.x, cx), my = Math.min(marqueeStart.y, cy);
+            const mw = Math.abs(cx - marqueeStart.x), mh = Math.abs(cy - marqueeStart.y);
+            // Draw marquee rectangle
+            const wr = document.getElementById('canvasWrapper');
+            let mq = wr.querySelector('.marquee-rect');
+            if (!mq) { mq = document.createElement('div'); mq.className = 'marquee-rect'; wr.appendChild(mq); }
+            mq.style.left = (mx / 100 * r.width) + 'px'; mq.style.top = (my / 100 * r.height) + 'px';
+            mq.style.width = (mw / 100 * r.width) + 'px'; mq.style.height = (mh / 100 * r.height) + 'px';
+            // Select frames that intersect the marquee
+            multiSelected.clear(); selectedFrameId = null;
+            frames.forEach(f => {
+                const fcx = f.x + f.w / 2, fcy = f.y + f.h / 2;
+                if (fcx >= mx && fcx <= mx + mw && fcy >= my && fcy <= my + mh) { multiSelected.add(f.id); if (!selectedFrameId) selectedFrameId = f.id; }
+            });
+        }
+        function endMarquee() {
+            isMarquee = false; marqueeStart = null;
+            const wr = document.getElementById('canvasWrapper');
+            const mq = wr.querySelector('.marquee-rect'); if (mq) mq.remove();
+            if (multiSelected.size === 0 && !selectedFrameId) { /* nothing selected */ }
+            renderCanvas(); updateFrameList(); updateProps();
+        }
+        // ===== PATTERN FILL =====
+        function openPatternFill() {
+            if (!canvasRatio) { toast('Select canvas ratio first', 'error'); return }
+            document.getElementById('patternModal').classList.add('open');
+        }
+        function closePatternModal() { document.getElementById('patternModal').classList.remove('open') }
+        document.getElementById('patternModal').addEventListener('click', e => { if (e.target === document.getElementById('patternModal')) closePatternModal() });
+        function applyPatternFill() {
+            const shape = document.getElementById('patternShape').value;
+            const cols = parseInt(document.getElementById('patternCols').value) || 3;
+            const rows = parseInt(document.getElementById('patternRows').value) || 3;
+            const gap = parseFloat(document.getElementById('patternGap').value) || 0;
+            const pad = parseFloat(document.getElementById('patternPad').value) || 0;
+            if (cols < 1 || rows < 1) { toast('Invalid rows/cols', 'error'); return }
+            saveState();
+            const availW = 100 - 2 * pad - (cols - 1) * gap;
+            const availH = 100 - 2 * pad - (rows - 1) * gap;
+            const cellW = availW / cols, cellH = availH / rows;
+            if (cellW < 1 || cellH < 1) { toast('Too many cells or too much gap/padding', 'error'); return }
+            const cp = getClipPath(shape);
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    frameCounter++;
+                    const nf = { id: 'f' + frameCounter, x: rn(pad + c * (cellW + gap)), y: rn(pad + r * (cellH + gap)), w: rn(cellW), h: rn(cellH), label: 'Photo ' + frameCounter, color: nColor(), rotation: 0 };
+                    if (cp) { nf.clipPath = cp; nf.shapeType = shape; }
+                    frames.push(nf);
+                }
+            }
+            closePatternModal(); selectedFrameId = null; multiSelected.clear(); fullRefresh();
+            toast('Pattern: ' + cols + 'x' + rows + ' ' + shape, 'success');
+        }
+        // ===== GAP SETTING =====
+        function setGapBetween() {
+            const sel = getSel();
+            if (sel.length < 2) { toast('Select 2+ frames (Shift+click)', 'error'); return }
+            const gapVal = parseFloat(document.getElementById('gapInput').value);
+            if (isNaN(gapVal) || gapVal < 0) { toast('Enter valid gap', 'error'); return }
+            saveState();
+            const avgY = sel.reduce((s, f) => s + f.y + f.h / 2, 0) / sel.length, avgX = sel.reduce((s, f) => s + f.x + f.w / 2, 0) / sel.length;
+            const ySpread = Math.max(...sel.map(f => Math.abs(f.y + f.h / 2 - avgY))), xSpread = Math.max(...sel.map(f => Math.abs(f.x + f.w / 2 - avgX)));
+            // Check for diagonal arrangement
+            const isDiagonal = ySpread > 5 && xSpread > 5 && Math.abs(ySpread - xSpread) < Math.max(ySpread, xSpread) * 0.6;
+            if (isDiagonal) {
+                // Sort by distance from top-left corner
+                sel.sort((a, b) => (a.x + a.y) - (b.x + b.y));
+                let cx = sel[0].x, cy = sel[0].y;
+                sel.forEach((f, i) => { if (i === 0) return; f.x = cx + (f.w + gapVal) * i; f.y = cy + (f.h + gapVal) * i; });
+            } else if (ySpread <= xSpread) {
+                sel.sort((a, b) => a.x - b.x); let cx = sel[0].x; sel.forEach(f => { f.x = cx; cx += f.w + gapVal })
+            } else {
+                sel.sort((a, b) => a.y - b.y); let cy = sel[0].y; sel.forEach(f => { f.y = cy; cy += f.h + gapVal })
+            }
+            fullRefresh(); toast('Gap set: ' + gapVal + '%', 'success');
+        }
+        function updateFrameList() {
+            const list = document.getElementById('frameList'); list.innerHTML = '';
+            frames.forEach(f => {
+                const isSel = f.id === selectedFrameId || multiSelected.has(f.id);
+                const d = document.createElement('div'); d.className = 'frame-item' + (isSel ? ' selected' : '');
+                d.innerHTML = '<div class="fi-color" style="background:' + (f.color || '#6c5ce7') + '"></div><div class="fi-info"><div class="fi-name">' + f.label + (f.clipPath ? ' <span style="color:#e84393;font-size:9px">' + (f.shapeType === 'heart' ? '&#9829;' : f.clipPath.startsWith('circle') ? '&#9679;' : f.clipPath.startsWith('ellipse') ? '&#11044;' : f.clipPath.startsWith('path') ? '&#10070;' : '&#11042;') + '</span>' : '') + '</div><div class="fi-size">' + rn(f.w) + '% x ' + rn(f.h) + '% @ (' + rn(f.x) + ', ' + rn(f.y) + ')' + (f.rotation ? ' R:' + f.rotation + '°' : '') + '</div></div><div class="fi-actions"><button class="fi-btn" title="Duplicate">&#10064;</button><button class="fi-btn del" title="Delete">&times;</button></div>';
+                const btns = d.querySelectorAll('.fi-btn');
+                btns[0].onclick = ev => { ev.stopPropagation(); selectedFrameId = f.id; duplicateSelected() };
+                btns[1].onclick = ev => { ev.stopPropagation(); deleteFrame(f.id) };
+                d.onclick = () => selectFrame(f.id); list.appendChild(d);
+            });
+        }
+        // ===== PROPERTIES WITH PX =====
+        function getCanvasPx() { const wr = document.getElementById('canvasWrapper'); return { w: parseFloat(wr.style.width) || 0, h: parseFloat(wr.style.height) || 0 } }
+        function updateProps() {
+            const p = document.getElementById('propsPanel');
+            if (!selectedFrameId) { p.innerHTML = '<div style="font-size:11px;color:var(--text3);text-align:center;padding:10px 0">Select a frame to edit</div>'; return }
+            const f = frames.find(x => x.id === selectedFrameId); if (!f) { p.innerHTML = ''; return }
+            const cp = getCanvasPx();
+            const xPx = Math.round(f.x / 100 * cp.w), yPx = Math.round(f.y / 100 * cp.h), wPx = Math.round(f.w / 100 * cp.w), hPx = Math.round(f.h / 100 * cp.h);
+            p.innerHTML =
+                '<div class="prop-row"><span class="prop-label">N</span><input class="prop-input" id="pN" value="' + f.label + '"></div>' +
+                '<div class="prop-row"><span class="prop-label">X</span><input class="prop-input" type="number" step="0.5" id="pX" value="' + rn(f.x) + '"><span class="prop-unit">%</span><input class="prop-input px-input" type="number" step="1" id="pXpx" value="' + xPx + '"><span class="prop-unit">px</span></div>' +
+                '<div class="prop-row"><span class="prop-label">Y</span><input class="prop-input" type="number" step="0.5" id="pY" value="' + rn(f.y) + '"><span class="prop-unit">%</span><input class="prop-input px-input" type="number" step="1" id="pYpx" value="' + yPx + '"><span class="prop-unit">px</span></div>' +
+                '<div class="prop-row"><span class="prop-label">W</span><input class="prop-input" type="number" step="0.5" id="pW" value="' + rn(f.w) + '"><span class="prop-unit">%</span><input class="prop-input px-input" type="number" step="1" id="pWpx" value="' + wPx + '"><span class="prop-unit">px</span></div>' +
+                '<div class="prop-row"><span class="prop-label">H</span><input class="prop-input" type="number" step="0.5" id="pH" value="' + rn(f.h) + '"><span class="prop-unit">%</span><input class="prop-input px-input" type="number" step="1" id="pHpx" value="' + hPx + '"><span class="prop-unit">px</span></div>' +
+                '<div class="prop-row"><span class="prop-label">R</span><input class="prop-input" type="number" step="1" id="pR" value="' + (f.rotation || 0) + '"><span class="prop-unit">&deg;</span></div>' +
+                '<div class="prop-row" style="margin-top:4px"><span class="prop-label" style="font-size:9px">ID</span><span style="font-size:10px;color:var(--text3)">' + f.id + '</span></div>' +
+                (f.clipPath ? '<div class="prop-row" style="margin-top:4px"><span class="prop-label" style="font-size:9px">CP</span><input class="prop-input" id="pCP" value="' + f.clipPath + '" style="font-size:9px;color:#e84393"></div>' : ''); document.getElementById('pN').onchange = function () { saveState(); f.label = this.value; fullRefresh() };
+            document.getElementById('pX').onchange = function () { saveState(); f.x = clamp(parseFloat(this.value) || 0, 0, 100 - f.w); fullRefresh() };
+            document.getElementById('pY').onchange = function () { saveState(); f.y = clamp(parseFloat(this.value) || 0, 0, 100 - f.h); fullRefresh() };
+            document.getElementById('pW').onchange = function () { saveState(); f.w = clamp(parseFloat(this.value) || 2, 2, 100 - f.x); fullRefresh() };
+            document.getElementById('pH').onchange = function () { saveState(); f.h = clamp(parseFloat(this.value) || 2, 2, 100 - f.y); fullRefresh() };
+            document.getElementById('pXpx').onchange = function () { saveState(); const cp = getCanvasPx(); if (cp.w > 0) f.x = clamp(parseFloat(this.value) / cp.w * 100, 0, 100 - f.w); fullRefresh() };
+            document.getElementById('pYpx').onchange = function () { saveState(); const cp = getCanvasPx(); if (cp.h > 0) f.y = clamp(parseFloat(this.value) / cp.h * 100, 0, 100 - f.h); fullRefresh() };
+            document.getElementById('pWpx').onchange = function () { saveState(); const cp = getCanvasPx(); if (cp.w > 0) f.w = clamp(parseFloat(this.value) / cp.w * 100, 2, 100 - f.x); fullRefresh() };
+            document.getElementById('pHpx').onchange = function () { saveState(); const cp = getCanvasPx(); if (cp.h > 0) f.h = clamp(parseFloat(this.value) / cp.h * 100, 2, 100 - f.y); fullRefresh() };
+            document.getElementById('pR').onchange = function () { saveState(); f.rotation = parseFloat(this.value) || 0; fullRefresh() };
+            var cpInput = document.getElementById('pCP');
+            if (cpInput) cpInput.onchange = function () { saveState(); var v = this.value.trim(); f.clipPath = v || undefined; fullRefresh() };
+        }
+        function editLabel(id, div) {
+            const f = frames.find(x => x.id === id); if (!f) return; const inp = document.createElement('input'); inp.className = 'edit-label-input'; inp.value = f.label;
+            inp.addEventListener('blur', () => { if (inp.value) { saveState(); f.label = inp.value } fullRefresh() }); inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); if (e.key === 'Escape') { inp.value = f.label; inp.blur() } });
+            const info = div.querySelector('.frame-info'); if (info) { info.innerHTML = ''; info.appendChild(inp); inp.focus(); inp.select() }
+        }
+        function deleteFrame(id) { saveState(); frames = frames.filter(f => f.id !== id); if (selectedFrameId === id) selectedFrameId = null; multiSelected.delete(id); fullRefresh(); toast('Deleted', '') }
+        function deleteSelectedFrame() { if (selectedFrameId) deleteFrame(selectedFrameId); else toast('No frame selected', 'error') }
+        function clearAllFrames() { if (!frames.length) return; if (!confirm('Delete all frames?')) return; saveState(); frames = []; frameCounter = 0; selectedFrameId = null; multiSelected.clear(); fullRefresh(); toast('Cleared', '') }
+        function exportTemplate() {
+            if (!canvasRatio || !frames.length) { toast('Create canvas & frames first', 'error'); return }
+            let code = "{\n id: 'collage-',\n name: 'Collage " + frames.length + " Frames',\n canvasRatio: { w: " + canvasRatio.w + ", h: " + canvasRatio.h + " },\n bgColor: '#ffffff',\n frames: [\n";
+            code += frames.map(f => {
+                let s = "      { id: '" + f.id + "', x: " + rn(f.x) + ', y: ' + rn(f.y) + ', w: ' + rn(f.w) + ', h: ' + rn(f.h) + ", label: '" + f.label + "'";
+                if (f.rotation) s += ', rotation: ' + f.rotation;
+                if (f.borderRadius) s += ", borderRadius: '" + f.borderRadius + "'";
+                if (f.clipPath) {
+                    if (f.clipPath.indexOf('"') >= 0) s += ', clipPath: \'' + f.clipPath.replace(/"/g, '\\"') + '\'';
+                    else s += ", clipPath: '" + f.clipPath + "'";
+                }
+                if (f.shapeType) s += ", shapeType: '" + f.shapeType + "'";
+                s += ' }';
+                return s;
+            }).join(',\n');
+            code += '\n    ]';
+            if (importedTextAreas && importedTextAreas.length > 0) {
+                code += ',\n    textAreas: [\n';
+                code += importedTextAreas.map(t => {
+                    let s = "      {\n";
+                    s += "        id: '" + t.id + "',\n";
+                    s += "        text: '" + t.text.replace(/'/g, "\\'") + "',\n";
+                    s += '        x: ' + t.x + ', y: ' + t.y + ', w: ' + t.w + ', h: ' + t.h + ',\n';
+                    s += '        fontSize: ' + t.fontSize + ',\n';
+                    s += "        fontFamily: \"" + t.fontFamily + '",\n';
+                    s += "        color: '" + t.color + "',\n";
+                    s += "        align: '" + t.align + "',\n";
+                    if (t.letterSpacing) s += '        letterSpacing: ' + t.letterSpacing + ',\n';
+                    s += '        editable: ' + t.editable + ',\n';
+                    s += '      }';
+                    return s;
+                }).join(',\n');
+                code += '\n    ]';
+            }
+            else {
+                code += ',\n    textAreas: [],';
+            }
+            code += '\n},';
+            document.getElementById('exportCode').textContent = code; document.getElementById('exportModal').classList.add('open');
+        }
+        function copyCode() { const code = document.getElementById('exportCode').textContent; navigator.clipboard.writeText(code).then(() => toast('Copied!', 'success')).catch(() => { const ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Copied!', 'success') }) }
+        function closeExportModal() { document.getElementById('exportModal').classList.remove('open') }
+        document.getElementById('exportModal').addEventListener('click', e => { if (e.target === document.getElementById('exportModal')) closeExportModal() });
+        // ===== IMPORT TEMPLATE IMAGE =====
+        function importTemplate() { document.getElementById('templateFileInput').click() }
+        function closeImportModal() { document.getElementById('importModal').classList.remove('open'); pendingImport = null }
+        document.getElementById('importModal').addEventListener('click', e => { if (e.target === document.getElementById('importModal')) closeImportModal() });
+        function handleTemplateFile(input) {
+            const file = input.files[0]; if (!file) return; input.value = '';
+            const reader = new FileReader(); reader.onload = function (ev) { const img = new Image(); img.onload = function () { analyzeImage(img) }; img.src = ev.target.result }; reader.readAsDataURL(file);
+        }
+        async function analyzeImage(img) {
+            document.getElementById('importModal').classList.add('open');
+            document.getElementById('importPreview').innerHTML = '<p style="color:var(--text2)">Analyzing frames...</p>';
+            document.getElementById('applyImportBtn').style.display = 'none';
+            await new Promise(r => setTimeout(r, 50));
+            const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+            const maxSz = 1600; let w = img.width, h = img.height;
+            if (w > maxSz || h > maxSz) { if (w > h) { h = Math.round(h * maxSz / w); w = maxSz } else { w = Math.round(w * maxSz / h); h = maxSz } }
+            canvas.width = w; canvas.height = h; ctx.drawImage(img, 0, 0, w, h);
+            const data = ctx.getImageData(0, 0, w, h).data;
+            // Background from edges using mode - with multi-candidate approach for edge-touching frames
+            const ep = [];
+            for (let x = 0; x < w; x++) { ep.push(gpx(data, x, 0, w)); ep.push(gpx(data, x, h - 1, w)) }
+            for (let y = 0; y < h; y++) { ep.push(gpx(data, 0, y, w)); ep.push(gpx(data, w - 1, y, w)) }
+            const bkt = {};
+            ep.forEach(p => { const k = ((p.r >> 3) << 10) | ((p.g >> 3) << 5) | (p.b >> 3); if (!bkt[k]) bkt[k] = []; bkt[k].push(p) });
+            const sortedBktKeys = Object.keys(bkt).sort((a, b) => bkt[b].length - bkt[a].length);
+            // Build candidate backgrounds: top 2 edge colors + pure white
+            const bgCandidates = [];
+            if (sortedBktKeys.length > 0) bgCandidates.push(avgClr(bkt[sortedBktKeys[0]]));
+            if (sortedBktKeys.length > 1) bgCandidates.push(avgClr(bkt[sortedBktKeys[1]]));
+            const hasWhiteCand = bgCandidates.some(c => c.r > 248 && c.g > 248 && c.b > 248);
+            if (!hasWhiteCand) bgCandidates.push({r: 255, g: 255, b: 255});
+            // Try each candidate and pick the one giving the most frame-like regions
+            let bestBg = bgCandidates[0], bestBgCount = 0;
+            for (const candBg of bgCandidates) {
+                const tm = new Uint8Array(w * h);
+                for (let ti = 0; ti < w * h; ti++) { const tidx = ti * 4; const td = Math.abs(data[tidx] - candBg.r) + Math.abs(data[tidx+1] - candBg.g) + Math.abs(data[tidx+2] - candBg.b); tm[ti] = td > 15 ? 1 : 0 }
+                const tv = new Uint8Array(w * h); let tc = 0;
+                for (let ti = 0; ti < w * h; ti++) { if (tm[ti] === 1 && !tv[ti]) { const ty2 = Math.floor(ti / w), tx2 = ti % w; const tb = bfs2(tm, tv, tx2, ty2, w, h); if (tb.bw > w * 0.02 && tb.bh > h * 0.02 && tb.bw < w * 0.98 && tb.bh < h * 0.98) tc++ } }
+                if (tc > bestBgCount) { bestBgCount = tc; bestBg = candBg }
+            }
+            const bg = bestBg;
+            // Binary mask - all non-background pixels
+            const mask = new Uint8Array(w * h);
+            for (let i = 0; i < w * h; i++) { const idx = i * 4; const diff = Math.abs(data[idx] - bg.r) + Math.abs(data[idx + 1] - bg.g) + Math.abs(data[idx + 2] - bg.b); mask[i] = diff > 15 ? 1 : 0 }
+            // Interior-only mask: exclude darker border/edge pixels to separate adjacent frames
+            // Frame interiors are brighter than borders; borders act as natural separators
+            const bgBright = (bg.r + bg.g + bg.b) / 3;
+            const interiorMask = new Uint8Array(w * h);
+            for (let i = 0; i < w * h; i++) {
+                if (mask[i] === 0) continue;
+                const idx = i * 4;
+                const brightness = (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+                interiorMask[i] = brightness > (bgBright - 40) ? 1 : 0;
+            }
+            // Bridge gaps in dashed/dotted borders to properly separate overlapping frames
+            // Border pixels = foreground but darker (in mask but not in interiorMask)
+            // Dilating these border pixels bridges dash gaps, creating continuous separation lines
+            {
+                const borderMask = new Uint8Array(w * h);
+                let borderCnt = 0;
+                for (let i = 0; i < w * h; i++) {
+                    if (mask[i] === 1 && interiorMask[i] === 0) { borderMask[i] = 1; borderCnt++; }
+                }
+                if (borderCnt > 0) {
+                    const dashR = Math.max(4, Math.round(Math.min(w, h) * 0.005));
+                    // Fast separable dilation (horizontal then vertical)
+                    const hDil = new Uint8Array(w * h);
+                    for (let dy3 = 0; dy3 < h; dy3++) {
+                        for (let dx3 = 0; dx3 < w; dx3++) {
+                            let found = false;
+                            for (let dd = -dashR; dd <= dashR && !found; dd++) {
+                                const nx3 = dx3 + dd;
+                                if (nx3 >= 0 && nx3 < w && borderMask[dy3 * w + nx3] === 1) found = true;
+                            }
+                            if (found) hDil[dy3 * w + dx3] = 1;
+                        }
+                    }
+                    const dilBorder = new Uint8Array(w * h);
+                    for (let dy3 = 0; dy3 < h; dy3++) {
+                        for (let dx3 = 0; dx3 < w; dx3++) {
+                            let found = false;
+                            for (let dd = -dashR; dd <= dashR && !found; dd++) {
+                                const ny3 = dy3 + dd;
+                                if (ny3 >= 0 && ny3 < h && hDil[ny3 * w + dx3] === 1) found = true;
+                            }
+                            if (found) dilBorder[dy3 * w + dx3] = 1;
+                        }
+                    }
+                    // Remove dilated border from interiorMask to ensure clean separation
+                    for (let i = 0; i < w * h; i++) {
+                        if (dilBorder[i] === 1) interiorMask[i] = 0;
+                    }
+                }
+            }
+            // Distance transform for efficient erosion
+            const distMap = new Float32Array(w * h);
+            for (let i = 0; i < w * h; i++) distMap[i] = mask[i] === 1 ? 99999 : 0;
+            for (let dy2 = 0; dy2 < h; dy2++) for (let dx2 = 0; dx2 < w; dx2++) { const di = dy2 * w + dx2; if (distMap[di] === 0) continue; if (dy2 > 0) distMap[di] = Math.min(distMap[di], distMap[(dy2 - 1) * w + dx2] + 1); if (dx2 > 0) distMap[di] = Math.min(distMap[di], distMap[dy2 * w + dx2 - 1] + 1); }
+            for (let dy2 = h - 1; dy2 >= 0; dy2--) for (let dx2 = w - 1; dx2 >= 0; dx2--) { const di = dy2 * w + dx2; if (distMap[di] === 0) continue; if (dy2 < h - 1) distMap[di] = Math.min(distMap[di], distMap[(dy2 + 1) * w + dx2] + 1); if (dx2 < w - 1) distMap[di] = Math.min(distMap[di], distMap[dy2 * w + dx2 + 1] + 1); }
+            // BFS on interior mask to find individual frame regions
+            const vis = new Uint8Array(w * h), rects = [];
+            for (let i = 0; i < w * h; i++) { if (interiorMask[i] === 1 && !vis[i]) { const y2 = Math.floor(i / w), x2 = i % w; const b = bfs2(interiorMask, vis, x2, y2, w, h); if (b.bw > w * 0.012 && b.bh > h * 0.012) rects.push(b) } }
+            // Fallback: if interior mask found very few frames, try raw mask
+            if (rects.length < 2) {
+                rects.length = 0;
+                const vis2 = new Uint8Array(w * h);
+                for (let i = 0; i < w * h; i++) { if (mask[i] === 1 && !vis2[i]) { const y2 = Math.floor(i / w), x2 = i % w; const b = bfs2(mask, vis2, x2, y2, w, h); if (b.bw > w * 0.012 && b.bh > h * 0.012) rects.push(b) } }
+            }
+            // If still few frames, try erosion to separate touching/overlapping frames
+            if (rects.length < 2) {
+                for (let eRadius = 3; eRadius <= 20; eRadius += 2) {
+                    const erodedMask = new Uint8Array(w * h);
+                    for (let i = 0; i < w * h; i++) erodedMask[i] = distMap[i] > eRadius ? 1 : 0;
+                    const eVis = new Uint8Array(w * h), eCmps = [];
+                    for (let i = 0; i < w * h; i++) { if (erodedMask[i] === 1 && !eVis[i]) { const ey = Math.floor(i / w), ex = i % w; const ec = bfs2(erodedMask, eVis, ex, ey, w, h); if (ec.bw > w * 0.008 && ec.bh > h * 0.008) eCmps.push(ec); } }
+                    if (eCmps.length >= 2) {
+                        const assigned = new Uint8Array(w * h);
+                        eCmps.forEach((ec, idx) => { ec.pixels.forEach(p => { assigned[p[1] * w + p[0]] = idx + 1; }); });
+                        rects.length = 0;
+                        eCmps.forEach((ec, idx) => {
+
+                            const lb = idx + 1, ap = [...ec.pixels];
+                            let curLvl = [...ec.pixels];
+                            for (let gd = 0; gd < eRadius + 2; gd++) {
+                                const nxtLvl = [];
+                                curLvl.forEach(([gx, gy]) => { [[gx + 1, gy], [gx - 1, gy], [gx, gy + 1], [gx, gy - 1]].forEach(([nx, ny]) => { if (nx >= 0 && nx < w && ny >= 0 && ny < h) { const ni = ny * w + nx; if (mask[ni] === 1 && assigned[ni] === 0) { assigned[ni] = lb; nxtLvl.push([nx, ny]); ap.push([nx, ny]); } } }); });
+                                curLvl = nxtLvl;
+                            }
+                            let mnX = w, mxX = 0, mnY = h, mxY = 0;
+                            ap.forEach(([ax, ay]) => { if (ax < mnX) mnX = ax; if (ax > mxX) mxX = ax; if (ay < mnY) mnY = ay; if (ay > mxY) mxY = ay; });
+                            rects.push({ bx: mnX, by: mnY, bw: mxX - mnX + 1, bh: mxY - mnY + 1, pixels: ap });
+                        });
+                        // Check for unassigned foreground pixels (small frames lost during erosion)
+                        const remVis = new Uint8Array(w * h);
+                        for (let i = 0; i < w * h; i++) {
+                            if (mask[i] === 1 && assigned[i] === 0 && !remVis[i]) {
+                                const ry2 = Math.floor(i / w), rx2 = i % w;
+                                let rMinX = rx2, rMaxX = rx2, rMinY = ry2, rMaxY = ry2;
+                                const rq = [[rx2, ry2]]; let rqi = 0; remVis[ry2 * w + rx2] = 1;
+                                while (rqi < rq.length) { const [rrx, rry] = rq[rqi++]; if (rrx < rMinX) rMinX = rrx; if (rrx > rMaxX) rMaxX = rrx; if (rry < rMinY) rMinY = rry; if (rry > rMaxY) rMaxY = rry;[[rrx + 1, rry], [rrx - 1, rry], [rrx, rry + 1], [rrx, rry - 1]].forEach(([nx, ny]) => { if (nx >= 0 && nx < w && ny >= 0 && ny < h && mask[ny * w + nx] === 1 && assigned[ny * w + nx] === 0 && !remVis[ny * w + nx]) { remVis[ny * w + nx] = 1; rq.push([nx, ny]); } }); }
+                                const rBW = rMaxX - rMinX + 1, rBH = rMaxY - rMinY + 1;
+                                if (rBW > w * 0.008 && rBH > h * 0.008) rects.push({ bx: rMinX, by: rMinY, bw: rBW, bh: rBH, pixels: rq });
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+            // Expand each rect to include border pixels from raw mask
+            // Stop expansion when hitting another frame's interior or background
+            rects.forEach(r => {
+                // Expand left
+                for (let e = 0; e < 6 && r.bx > 0; e++) {
+                    const col = r.bx - 1;
+                    let maskFg = 0, intFg = 0;
+                    for (let y = r.by; y < r.by + r.bh; y++) {
+                        const idx = y * w + col;
+                        if (mask[idx] === 1) maskFg++;
+                        if (interiorMask[idx] === 1) intFg++;
+                    }
+                    if (intFg > 0 || maskFg < r.bh * 0.3) break;
+                    r.bx--; r.bw++;
+                }
+                // Expand right
+                for (let e = 0; e < 6 && r.bx + r.bw < w; e++) {
+                    const col = r.bx + r.bw;
+                    let maskFg = 0, intFg = 0;
+                    for (let y = r.by; y < r.by + r.bh; y++) {
+                        const idx = y * w + col;
+                        if (mask[idx] === 1) maskFg++;
+                        if (interiorMask[idx] === 1) intFg++;
+                    }
+                    if (intFg > 0 || maskFg < r.bh * 0.3) break;
+                    r.bw++;
+                }
+                // Expand up
+                for (let e = 0; e < 6 && r.by > 0; e++) {
+                    const row = r.by - 1;
+                    let maskFg = 0, intFg = 0;
+                    for (let x = r.bx; x < r.bx + r.bw; x++) {
+                        const idx = row * w + x;
+                        if (mask[idx] === 1) maskFg++;
+                        if (interiorMask[idx] === 1) intFg++;
+                    }
+                    if (intFg > 0 || maskFg < r.bw * 0.3) break;
+                    r.by--; r.bh++;
+                }
+                // Expand down
+                for (let e = 0; e < 6 && r.by + r.bh < h; e++) {
+                    const row = r.by + r.bh;
+                    let maskFg = 0, intFg = 0;
+                    for (let x = r.bx; x < r.bx + r.bw; x++) {
+                        const idx = row * w + x;
+                        if (mask[idx] === 1) maskFg++;
+                        if (interiorMask[idx] === 1) intFg++;
+                    }
+                    if (intFg > 0 || maskFg < r.bw * 0.3) break;
+                    r.bh++;
+                }
+            });
+            // Separate frames (large, light fill) from text blobs (dark, smaller)
+            const candidateFrames = [], textBlobRects = [];
+            rects.forEach(r => {
+                const samples = [];
+                for (let sy = r.by + Math.floor(r.bh * 0.3); sy < r.by + Math.floor(r.bh * 0.7); sy += Math.max(1, Math.floor(r.bh / 5))) {
+                    for (let sx = r.bx + Math.floor(r.bw * 0.3); sx < r.bx + Math.floor(r.bw * 0.7); sx += Math.max(1, Math.floor(r.bw / 5))) {
+                        if (sx >= 0 && sx < w && sy >= 0 && sy < h) samples.push(gpx(data, sx, sy, w));
+                    }
+                }
+                const avgBright = samples.length > 0 ? samples.reduce((s, p) => s + (p.r + p.g + p.b) / 3, 0) / samples.length : 0;
+                const area = r.bw * r.bh;
+                if (avgBright > 180 && area > w * h * 0.001 && r.bw > w * 0.02 && r.bh > h * 0.02 && r.bw < w * 0.95 && r.bh < h * 0.95) {
+                    candidateFrames.push(r);
+                } else {
+                    textBlobRects.push(r);
+                }
+            });
+            // Check each candidate frame for dark content inside (text frames vs photo frames)
+            // A "text frame" has significant dark pixels inside — it contains text/graphics, not empty for photos
+            const frameRects = [], textFrameRects = [];
+            candidateFrames.forEach(r => {
+                let darkCount = 0, totalCount = 0;
+                const margin = Math.floor(Math.min(r.bw, r.bh) * 0.08);
+                for (let sy = r.by + margin; sy < r.by + r.bh - margin; sy += 2) {
+                    for (let sx = r.bx + margin; sx < r.bx + r.bw - margin; sx += 2) {
+                        if (sx >= 0 && sx < w && sy >= 0 && sy < h) {
+                            totalCount++;
+                            const idx = (sy * w + sx) * 4;
+                            const bright = (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+                            if (bright < 160) darkCount++;
+                        }
+                    }
+                }
+                const darkRatio = totalCount > 0 ? darkCount / totalCount : 0;
+                if (darkRatio > 0.03) {
+                    textFrameRects.push(r);
+                } else {
+                    frameRects.push(r);
+                }
+            });
+            // Detect border radius and rotation for each photo frame
+            const df = frameRects.map((r, i) => {
+                const brPx = _detectBorderRadius(data, w, h, r, bg);
+                let rotation = 0, fx, fy, fw, fh;
+                if (r.pixels && r.pixels.length > 50) {
+                    const rotInfo = _detectFrameRotation(r.pixels);
+                    rotation = rotInfo.angle;
+                    if (rotation !== 0) {
+                        const cxP = rotInfo.cx / w * 100, cyP = rotInfo.cy / h * 100;
+                        fw = rotInfo.rw / w * 100; fh = rotInfo.rh / h * 100;
+                        fx = cxP - fw / 2; fy = cyP - fh / 2;
+                    }
+                }
+                if (rotation === 0) { fx = r.bx / w * 100; fy = r.by / h * 100; fw = r.bw / w * 100; fh = r.bh / h * 100; }
+                const frame = { id: 'f' + (i + 1), x: rn(fx), y: rn(fy), w: rn(fw), h: rn(fh), label: 'Photo ' + (i + 1), color: COLORS[i % COLORS.length], rotation: rotation };
+                if (brPx > 1) {
+                    const pxVal = Math.round(brPx * (img.width / w));
+                    frame.borderRadius = pxVal + 'px';
+                }
+                // Detect clipPath (shape)
+                if (r.pixels && r.pixels.length > 50) {
+                    const cp = _detectClipPath(r.pixels, r.bx, r.by, r.bw, r.bh);
+                    if (cp) {
+                        if (typeof cp === 'object' && cp.clipPath) {
+                            frame.clipPath = cp.clipPath;
+                            frame.shapeType = cp.shapeType || 'polygon';
+                            if (cp.shapeType === 'heart') frame.rotation = 0;
+                        } else {
+                            frame.clipPath = cp;
+                        }
+                    }
+                }
+                return frame;
+            });
+            // Best ratio
+            const ir = img.width / img.height; let bestR = RATIOS[0], bestD = Infinity;
+            RATIOS.forEach(([rw, rh]) => { const d = Math.abs(rw / rh - ir); if (d < bestD) { bestD = d; bestR = [rw, rh] } });
+            // --- OCR Text Detection ---
+            let detectedText = [];
+            try {
+                if (typeof Tesseract !== 'undefined') {
+                    document.getElementById('importPreview').innerHTML = '<p style="color:var(--text2)">Detecting text (OCR)...</p>';
+                    await new Promise(r => setTimeout(r, 50));
+                    const worker = await Tesseract.createWorker('eng');
+                    const { data: ocrData } = await worker.recognize(canvas);
+                    await worker.terminate();
+                    let tId = 1;
+                    // Helper to create a textArea entry from an OCR line
+                    function _makeTextArea(line, containerRect) {
+                        const txt = line.text.trim();
+                        if (!txt || txt.length < 1) return null;
+                        if (line.confidence < 25) return null;
+                        const bb = line.bbox;
+                        const tc = _sampleTextColor(data, w, bb, bg);
+                        const fSize = rn((bb.y1 - bb.y0) / h * 100);
+                        const cx = (bb.x0 + bb.x1) / 2;
+                        const refCenter = containerRect ? (containerRect.bx + containerRect.bw / 2) : w / 2;
+                        const refW = containerRect ? containerRect.bw : w;
+                        const al = Math.abs(cx - refCenter) < refW * 0.12 ? 'center' : (cx < refCenter ? 'left' : 'right');
+                        const ff = _guessFontFamily(data, w, h, bb, txt);
+                        const ed = txt.toLowerCase().trim() === 'your text here';
+                        const ta = { id: 't' + tId++, text: txt, x: rn(bb.x0 / w * 100), y: rn(bb.y0 / h * 100), w: rn((bb.x1 - bb.x0) / w * 100), h: rn((bb.y1 - bb.y0) / h * 100), fontSize: fSize, fontFamily: ff, color: tc, align: al, editable: ed };
+                        if (txt === txt.toUpperCase() && txt.length > 1 && /^[A-Z\s]+$/.test(txt)) ta.letterSpacing = 1;
+                        return ta;
+                    }
+                    if (ocrData && ocrData.lines) {
+                        ocrData.lines.forEach(line => {
+                            const txt = line.text.trim();
+                            if (!txt || txt.length < 1) return;
+                            if (line.confidence < 25) return;
+                            const bb = line.bbox;
+                            // Check if this text is inside a TEXT FRAME (frame with content)
+                            const parentTextFrame = textFrameRects.find(fr =>
+                                bb.x0 >= fr.bx - 5 && bb.x1 <= fr.bx + fr.bw + 5 &&
+                                bb.y0 >= fr.by - 5 && bb.y1 <= fr.by + fr.bh + 5
+                            );
+                            if (parentTextFrame) {
+                                const ta = _makeTextArea(line, parentTextFrame);
+                                if (ta) detectedText.push(ta);
+                                return;
+                            }
+                            // Skip if inside a regular photo frame
+                            const insidePhotoFrame = frameRects.some(fr =>
+                                bb.x0 >= fr.bx - 5 && bb.x1 <= fr.bx + fr.bw + 5 &&
+                                bb.y0 >= fr.by - 5 && bb.y1 <= fr.by + fr.bh + 5
+                            );
+                            if (insidePhotoFrame) return;
+                            // Text outside any frame
+                            const ta = _makeTextArea(line, null);
+                            if (ta) detectedText.push(ta);
+                        });
+                    }
+                }
+            } catch (e) { console.warn('OCR failed:', e); }
+            pendingImport = { frames: df, ratio: bestR, textAreas: detectedText };
+            // Preview canvas
+            const pc = document.createElement('canvas'); pc.width = w; pc.height = h; const pCtx = pc.getContext('2d');
+            pCtx.drawImage(img, 0, 0, w, h); pCtx.lineWidth = 2;
+            df.forEach(f => { pCtx.save(); const pfx = f.x / 100 * w, pfy = f.y / 100 * h, pfw = f.w / 100 * w, pfh = f.h / 100 * h; pCtx.strokeStyle = f.color; pCtx.lineWidth = 2; if (f.clipPath && f.clipPath.startsWith('polygon(')) { /* Draw polygon shape in preview */ var polyStr = f.clipPath.replace('polygon(', '').replace(')', ''); var polyPts = polyStr.split(',').map(function(s) { var parts = s.trim().split(/\s+/); return { x: parseFloat(parts[0]) / 100, y: parseFloat(parts[1]) / 100 }; }); if (f.rotation) { pCtx.translate(pfx + pfw / 2, pfy + pfh / 2); pCtx.rotate(f.rotation * Math.PI / 180); pCtx.beginPath(); polyPts.forEach(function(pt, idx) { var px = -pfw / 2 + pt.x * pfw, py = -pfh / 2 + pt.y * pfh; if (idx === 0) pCtx.moveTo(px, py); else pCtx.lineTo(px, py); }); pCtx.closePath(); pCtx.stroke(); pCtx.fillStyle = f.color; pCtx.font = 'bold 10px Inter'; pCtx.fillText(f.label, -pfw / 2 + 3, -pfh / 2 + 12); } else { pCtx.beginPath(); polyPts.forEach(function(pt, idx) { var px = pfx + pt.x * pfw, py = pfy + pt.y * pfh; if (idx === 0) pCtx.moveTo(px, py); else pCtx.lineTo(px, py); }); pCtx.closePath(); pCtx.stroke(); pCtx.fillStyle = f.color; pCtx.font = 'bold 10px Inter'; pCtx.fillText(f.label, pfx + 3, pfy + 12); } } else if (f.clipPath && f.clipPath.startsWith('circle(')) { /* Draw circle shape in preview */ if (f.rotation) { pCtx.translate(pfx + pfw / 2, pfy + pfh / 2); pCtx.rotate(f.rotation * Math.PI / 180); pCtx.beginPath(); pCtx.ellipse(0, 0, pfw / 2, pfh / 2, 0, 0, Math.PI * 2); pCtx.stroke(); pCtx.fillStyle = f.color; pCtx.font = 'bold 10px Inter'; pCtx.fillText(f.label, -pfw / 2 + 3, -pfh / 2 + 12); } else { pCtx.beginPath(); pCtx.ellipse(pfx + pfw / 2, pfy + pfh / 2, pfw / 2, pfh / 2, 0, 0, Math.PI * 2); pCtx.stroke(); pCtx.fillStyle = f.color; pCtx.font = 'bold 10px Inter'; pCtx.fillText(f.label, pfx + 3, pfy + 12); } } else if (f.rotation) { pCtx.translate(pfx + pfw / 2, pfy + pfh / 2); pCtx.rotate(f.rotation * Math.PI / 180); pCtx.strokeRect(-pfw / 2, -pfh / 2, pfw, pfh); pCtx.fillStyle = f.color; pCtx.font = 'bold 10px Inter'; pCtx.fillText(f.label, -pfw / 2 + 3, -pfh / 2 + 12); } else { pCtx.strokeRect(pfx, pfy, pfw, pfh); pCtx.fillStyle = f.color; pCtx.font = 'bold 10px Inter'; pCtx.fillText(f.label, pfx + 3, pfy + 12); } pCtx.restore(); });
+            // Draw text area bounds
+            detectedText.forEach(t => { pCtx.strokeStyle = '#ff6b6b'; pCtx.setLineDash([3, 3]); pCtx.strokeRect(t.x / 100 * w, t.y / 100 * h, t.w / 100 * w, t.h / 100 * h); pCtx.setLineDash([]); pCtx.fillStyle = '#ff6b6b'; pCtx.font = '9px Inter'; pCtx.fillText(t.text, t.x / 100 * w + 2, t.y / 100 * h - 2) });
+            let statsHtml = '<img src="' + pc.toDataURL() + '" alt="Preview"><div class="import-info">Detected template:</div>' +
+                '<div class="import-stats"><div class="import-stat"><div class="stat-val">' + bestR[0] + ':' + bestR[1] + '</div><div class="stat-label">Canvas Ratio</div></div>' +
+                '<div class="import-stat"><div class="stat-val">' + df.length + '</div><div class="stat-label">Frames</div></div>';
+            if (detectedText.length > 0) statsHtml += '<div class="import-stat"><div class="stat-val">' + detectedText.length + '</div><div class="stat-label">Texts</div></div>';
+            statsHtml += '<div class="import-stat"><div class="stat-val">' + img.width + 'x' + img.height + '</div><div class="stat-label">Image Size</div></div></div>';
+            document.getElementById('importPreview').innerHTML = statsHtml;
+            document.getElementById('applyImportBtn').style.display = 'inline-flex';
+        }
+        // --- Border Radius Detection ---
+        function _detectBorderRadius(data, w, h, rect, bg) {
+            const bx = rect.bx, by = rect.by, bw = rect.bw, bh = rect.bh;
+            const maxR = Math.floor(Math.min(bw, bh) * 0.25);
+            if (maxR < 3) return 0;
+            function isFg(x, y) {
+                if (x < 0 || x >= w || y < 0 || y >= h) return false;
+                const idx = (y * w + x) * 4;
+                return (Math.abs(data[idx] - bg.r) + Math.abs(data[idx + 1] - bg.g) + Math.abs(data[idx + 2] - bg.b)) > 15;
+            }
+            function cornerR(cx, cy, dx, dy) {
+                let hD = 0;
+                for (let d = 0; d < maxR; d++) { if (isFg(cx + d * dx, cy)) { hD = d; break; } if (d === maxR - 1) hD = 0; }
+                let vD = 0;
+                for (let d = 0; d < maxR; d++) { if (isFg(cx, cy + d * dy)) { vD = d; break; } if (d === maxR - 1) vD = 0; }
+                return (hD + vD) / 2;
+            }
+            const tl = cornerR(bx, by, 1, 1);
+            const tr = cornerR(bx + bw - 1, by, -1, 1);
+            const bl = cornerR(bx, by + bh - 1, 1, -1);
+            const br2 = cornerR(bx + bw - 1, by + bh - 1, -1, -1);
+            const radii = [tl, tr, bl, br2].filter(r => r > 1);
+            if (radii.length < 2) return 0;
+            return radii.reduce((a, b) => a + b) / radii.length;
+        }
+        // --- Text Color Sampling ---
+        function _sampleTextColor(data, w, bb, bg) {
+            const pixels = [];
+            for (let y = bb.y0; y < bb.y1; y++) {
+                for (let x = bb.x0; x < bb.x1; x++) {
+                    if (x < 0 || x >= w) continue;
+                    const idx = (y * w + x) * 4;
+                    const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                    const diff = Math.abs(r - bg.r) + Math.abs(g - bg.g) + Math.abs(b - bg.b);
+                    if (diff > 30) pixels.push({ r, g, b });
+                }
+            }
+            if (pixels.length === 0) return '#333333';
+            const avg = avgClr(pixels);
+            return '#' + [avg.r, avg.g, avg.b].map(c => Math.min(255, Math.max(0, c)).toString(16).padStart(2, '0')).join('');
+        }
+        // --- Font Family Heuristic ---
+        function _guessFontFamily(data, w, h, bb, text) {
+            const textH = bb.y1 - bb.y0;
+            const textW = bb.x1 - bb.x0;
+            if (textH < 3 || textW < 3) return "'Open Sans', sans-serif";
+            // Check horizontal connectivity to detect script/cursive fonts
+            let connectedRows = 0;
+            for (let y = bb.y0; y < bb.y1; y++) {
+                let runLen = 0, maxRun = 0;
+                for (let x = bb.x0; x < bb.x1; x++) {
+                    if (x >= w) break;
+                    const idx = (y * w + x) * 4;
+                    const bright = (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+                    if (bright < 200) { runLen++; maxRun = Math.max(maxRun, runLen); } else { runLen = 0; }
+                }
+                if (maxRun > textW * 0.4) connectedRows++;
+            }
+            const connectedness = connectedRows / textH;
+            // Check average character width ratio
+            const charW = textW / Math.max(1, text.replace(/\s/g, '').length);
+            const charAspect = charW / textH;
+            // Script fonts: highly connected strokes, flowing, wider chars
+            if (connectedness > 0.15 && charAspect > 0.6) return "'Dancing Script', cursive";
+            if (connectedness > 0.25) return "'Dancing Script', cursive";
+            return "'Open Sans', sans-serif";
+        }
+        function applyImport() {
+            if (!pendingImport) return; const pi = pendingImport; closeImportModal();
+            selectRatio(pi.ratio[0], pi.ratio[1], true); frames = pi.frames; frameCounter = pi.frames.length;
+            importedTextAreas = pi.textAreas || [];
+            selectedFrameId = null; multiSelected.clear(); undoStack = []; redoStack = []; updateUndoBtns(); fullRefresh();
+            const msg = 'Imported: ' + pi.frames.length + ' frames' + (importedTextAreas.length > 0 ? ', ' + importedTextAreas.length + ' texts' : '');
+            toast(msg, 'success'); pendingImport = null;
+        }
+        function gpx(data, x, y, w) { const i = (y * w + x) * 4; return { r: data[i], g: data[i + 1], b: data[i + 2] } }
+        function avgClr(c) { return { r: Math.round(c.reduce((s, v) => s + v.r, 0) / c.length), g: Math.round(c.reduce((s, v) => s + v.g, 0) / c.length), b: Math.round(c.reduce((s, v) => s + v.b, 0) / c.length) } }
+        function bfs2(mask, vis, sx, sy, w, h) {
+            let minX = sx, maxX = sx, minY = sy, maxY = sy; const q = [[sx, sy]]; let qi = 0; vis[sy * w + sx] = 1;
+            while (qi < q.length) {
+                const [x, y] = q[qi++]; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+                [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].forEach(([nx, ny]) => { if (nx >= 0 && nx < w && ny >= 0 && ny < h && mask[ny * w + nx] === 1 && !vis[ny * w + nx]) { vis[ny * w + nx] = 1; q.push([nx, ny]) } })
+            } return { bx: minX, by: minY, bw: maxX - minX + 1, bh: maxY - minY + 1, pixels: q };
+        }
+        function _detectFrameRotation(pixels) {
+            if (!pixels || pixels.length < 50) return { angle: 0, cx: 0, cy: 0, rw: 0, rh: 0 };
+            let sumX = 0, sumY = 0;
+            for (let i = 0; i < pixels.length; i++) { sumX += pixels[i][0]; sumY += pixels[i][1]; }
+            const cx = sumX / pixels.length, cy = sumY / pixels.length;
+            let sample = pixels;
+            if (pixels.length > 4000) { const step = Math.ceil(pixels.length / 4000); sample = []; for (let i = 0; i < pixels.length; i += step) sample.push(pixels[i]); }
+            let bestAngle = 0, bestArea = Infinity, bestW = 0, bestH = 0;
+            for (let deg = 0; deg < 90; deg++) {
+                const rad = deg * Math.PI / 180, cosA = Math.cos(rad), sinA = Math.sin(rad);
+                let minRX = Infinity, maxRX = -Infinity, minRY = Infinity, maxRY = -Infinity;
+                for (let i = 0; i < sample.length; i++) { const dx = sample[i][0] - cx, dy = sample[i][1] - cy; const rx = dx * cosA + dy * sinA, ry = -dx * sinA + dy * cosA; if (rx < minRX) minRX = rx; if (rx > maxRX) maxRX = rx; if (ry < minRY) minRY = ry; if (ry > maxRY) maxRY = ry; }
+                const area = (maxRX - minRX) * (maxRY - minRY);
+                if (area < bestArea) { bestArea = area; bestAngle = deg; bestW = maxRX - minRX; bestH = maxRY - minRY; }
+            }
+            const snapAngles = [0, 15, 30, 45, 60, 75];
+            for (const sa of snapAngles) { if (Math.abs(bestAngle - sa) <= 3) { bestAngle = sa; break; } }
+            let mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity;
+            for (let i = 0; i < pixels.length; i++) { if (pixels[i][0] < mnx) mnx = pixels[i][0]; if (pixels[i][0] > mxx) mxx = pixels[i][0]; if (pixels[i][1] < mny) mny = pixels[i][1]; if (pixels[i][1] > mxy) mxy = pixels[i][1]; }
+            const bbArea = (mxx - mnx + 1) * (mxy - mny + 1);
+            const fillRatio = pixels.length / bbArea;
+            if (fillRatio > 0.85) bestAngle = 0;
+            if (bestW * bestH > 0) { const rectangularity = pixels.length / (bestW * bestH); if (rectangularity < 0.65) bestAngle = 0; }
+            // For very small components, rotation detection is unreliable
+            if (pixels.length < 500) bestAngle = 0;
+            // Recalculate bestW/bestH at the final angle
+            if (bestAngle !== 0) {
+                const fRad = bestAngle * Math.PI / 180, fCos = Math.cos(fRad), fSin = Math.sin(fRad);
+                let fMinX = Infinity, fMaxX = -Infinity, fMinY = Infinity, fMaxY = -Infinity;
+                for (let i = 0; i < sample.length; i++) { const dx = sample[i][0] - cx, dy = sample[i][1] - cy; const rx = dx * fCos + dy * fSin, ry = -dx * fSin + dy * fCos; if (rx < fMinX) fMinX = rx; if (rx > fMaxX) fMaxX = rx; if (ry < fMinY) fMinY = ry; if (ry > fMaxY) fMaxY = ry; }
+                bestW = fMaxX - fMinX; bestH = fMaxY - fMinY;
+            }
+            return { angle: bestAngle, cx, cy, rw: bestW, rh: bestH };
+        }
+        // --- Heart Shape Detection ---
+        function _detectHeartShape(localMask, bw, bh) {
+            var fillCount = 0;
+            for (var i = 0; i < bw * bh; i++) if (localMask[i] === 1) fillCount++;
+            var fillRatio = fillCount / (bw * bh);
+            if (fillRatio < 0.45 || fillRatio > 0.92) return null;
+            // Check for concavity at top center (dip between two lobes)
+            var topDipFound = false;
+            var checkRange = Math.floor(bh * 0.3);
+            for (var y = 0; y < checkRange; y++) {
+                var centerX = Math.floor(bw / 2);
+                var halfW = Math.max(2, Math.floor(bw * 0.08));
+                var centerFill = 0, centerTotal = 0;
+                for (var x = centerX - halfW; x <= centerX + halfW; x++) {
+                    if (x >= 0 && x < bw) { centerTotal++; if (localMask[y * bw + x] === 1) centerFill++; }
+                }
+                var leftFill = 0, leftTotal = 0;
+                for (var x = Math.floor(bw * 0.1); x < Math.floor(bw * 0.4); x++) {
+                    if (x >= 0 && x < bw) { leftTotal++; if (localMask[y * bw + x] === 1) leftFill++; }
+                }
+                var rightFill = 0, rightTotal = 0;
+                for (var x = Math.floor(bw * 0.6); x < Math.floor(bw * 0.9); x++) {
+                    if (x >= 0 && x < bw) { rightTotal++; if (localMask[y * bw + x] === 1) rightFill++; }
+                }
+                var cRatio = centerTotal > 0 ? centerFill / centerTotal : 0;
+                var lRatio = leftTotal > 0 ? leftFill / leftTotal : 0;
+                var rRatio = rightTotal > 0 ? rightFill / rightTotal : 0;
+                if (cRatio < 0.4 && lRatio > 0.4 && rRatio > 0.4) { topDipFound = true; break; }
+            }
+            if (!topDipFound) return null;
+            // Check bottom narrows to a point
+            var bottomPointFound = false;
+            for (var y = Math.floor(bh * 0.8); y < bh; y++) {
+                var rowFill = 0;
+                for (var x = 0; x < bw; x++) if (localMask[y * bw + x] === 1) rowFill++;
+                if (rowFill > 0 && rowFill < bw * 0.2) { bottomPointFound = true; break; }
+            }
+            if (!bottomPointFound) return null;
+            // Check widest part is in upper-middle portion
+            var maxWidth = 0, maxWidthRow = 0;
+            for (var y = 0; y < bh; y++) {
+                var leftmost = -1, rightmost = -1;
+                for (var x = 0; x < bw; x++) {
+                    if (localMask[y * bw + x] === 1) { if (leftmost === -1) leftmost = x; rightmost = x; }
+                }
+                if (leftmost !== -1) { var width = rightmost - leftmost + 1; if (width > maxWidth) { maxWidth = width; maxWidthRow = y; } }
+            }
+            if (maxWidthRow > bh * 0.65) return null;
+            // It's a heart! Trace exact boundary
+            return _traceShapeExact(localMask, bw, bh, 48);
+        }
+        // --- Trace exact shape boundary using radial ray-casting ---
+        function _traceShapeExact(localMask, bw, bh, numPoints) {
+            var sumX = 0, sumY = 0, count = 0;
+            for (var y = 0; y < bh; y++) for (var x = 0; x < bw; x++) if (localMask[y * bw + x] === 1) { sumX += x; sumY += y; count++; }
+            if (count === 0) return null;
+            var cx = sumX / count, cy = sumY / count;
+            var N = numPoints || 48;
+            var points = [];
+            var maxRay = Math.sqrt(bw * bw + bh * bh);
+            for (var i = 0; i < N; i++) {
+                var angle = -Math.PI + (2 * Math.PI * i / N);
+                var cosA = Math.cos(angle), sinA = Math.sin(angle);
+                var lastFilled = null, exitFound = false;
+                for (var d = 0; d < maxRay; d++) {
+                    var rx = Math.round(cx + d * cosA), ry = Math.round(cy + d * sinA);
+                    if (rx < 0 || rx >= bw || ry < 0 || ry >= bh) { if (lastFilled) { points.push(lastFilled); exitFound = true; } break; }
+                    if (localMask[ry * bw + rx] === 1) { lastFilled = { x: rx, y: ry }; }
+                    else if (lastFilled && !exitFound) { points.push(lastFilled); exitFound = true; break; }
+                }
+                if (!exitFound && lastFilled) points.push(lastFilled);
+            }
+            if (points.length < 8) return null;
+            var filtered = [];
+            for (var i = 0; i < points.length; i++) {
+                var px = Math.round(points[i].x / Math.max(1, bw - 1) * 100);
+                var py = Math.round(points[i].y / Math.max(1, bh - 1) * 100);
+                px = Math.max(0, Math.min(100, px)); py = Math.max(0, Math.min(100, py));
+                if (filtered.length === 0 || filtered[filtered.length-1].x !== px || filtered[filtered.length-1].y !== py) filtered.push({ x: px, y: py });
+            }
+            if (filtered.length < 6) return null;
+            return { clipPath: 'polygon(' + filtered.map(function(p) { return p.x + '% ' + p.y + '%'; }).join(', ') + ')', shapeType: 'heart' };
+        }
+        // --- Check if shape is a partially occluded rectangle ---
+        function _isPartialRect(localMask, bw, bh, fillRatio) {
+            // First check if this looks like a triangle - if so, NOT a partial rect
+            if (_verifyTriangleFill(localMask, bw, bh)) return false;
+            var topFill = 0, bottomFill = 0, leftFill = 0, rightFill = 0;
+            for (var x = 0; x < bw; x++) { if (localMask[x] === 1) topFill++; if (localMask[(bh-1) * bw + x] === 1) bottomFill++; }
+            for (var y = 0; y < bh; y++) { if (localMask[y * bw] === 1) leftFill++; if (localMask[y * bw + bw - 1] === 1) rightFill++; }
+            topFill /= bw; bottomFill /= bw; leftFill /= bh; rightFill /= bh;
+            var filledEdges = 0;
+            if (topFill > 0.6) filledEdges++;
+            if (bottomFill > 0.6) filledEdges++;
+            if (leftFill > 0.6) filledEdges++;
+            if (rightFill > 0.6) filledEdges++;
+            if (filledEdges >= 3 && fillRatio > 0.6) return true;
+            // Check row consistency - but also verify width doesn't vary like a triangle
+            var fullRows = 0, partialRows = 0;
+            var rowWidths = [];
+            for (var y = 0; y < bh; y++) {
+                var leftmost = -1, rightmost = -1;
+                for (var x = 0; x < bw; x++) { if (localMask[y * bw + x] === 1) { if (leftmost === -1) leftmost = x; rightmost = x; } }
+                if (leftmost === -1) continue;
+                var rowSpan = rightmost - leftmost + 1, rowFill = 0;
+                rowWidths.push(rowSpan);
+                for (var x = leftmost; x <= rightmost; x++) if (localMask[y * bw + x] === 1) rowFill++;
+                if (rowFill / rowSpan > 0.9) fullRows++; else partialRows++;
+            }
+            // Check if widths vary significantly (triangle-like) - if so, NOT a rect
+            if (rowWidths.length > 3) {
+                var maxRW = Math.max.apply(null, rowWidths);
+                var minRW = Math.min.apply(null, rowWidths);
+                if (minRW < maxRW * 0.4) return false;
+            }
+            if (fullRows > 0 && fullRows / (fullRows + partialRows) > 0.8 && fillRatio > 0.6) return true;
+            return false;
+        }
+        // --- Verify actual triangular fill pattern ---
+        function _verifyTriangleFill(localMask, bw, bh) {
+            // Check row-wise (for up/down pointing triangles)
+            var widths = [];
+            for (var y = 0; y < bh; y++) {
+                var leftmost = -1, rightmost = -1;
+                for (var x = 0; x < bw; x++) { if (localMask[y * bw + x] === 1) { if (leftmost === -1) leftmost = x; rightmost = x; } }
+                widths.push(leftmost !== -1 ? rightmost - leftmost + 1 : 0);
+            }
+            if (widths.length >= 5) {
+                var increasing = 0, decreasing = 0;
+                for (var i = 1; i < widths.length; i++) { if (widths[i] > widths[i-1] + 1) increasing++; else if (widths[i] < widths[i-1] - 1) decreasing++; }
+                var total = widths.length - 1;
+                if (increasing / total > 0.35 || decreasing / total > 0.35) return true;
+            }
+            // Check column-wise (for left/right pointing triangles)
+            var heights = [];
+            for (var x = 0; x < bw; x++) {
+                var topmost = -1, bottommost = -1;
+                for (var y = 0; y < bh; y++) { if (localMask[y * bw + x] === 1) { if (topmost === -1) topmost = y; bottommost = y; } }
+                heights.push(topmost !== -1 ? bottommost - topmost + 1 : 0);
+            }
+            if (heights.length >= 5) {
+                var hInc = 0, hDec = 0;
+                for (var i = 1; i < heights.length; i++) { if (heights[i] > heights[i-1] + 1) hInc++; else if (heights[i] < heights[i-1] - 1) hDec++; }
+                var hTotal = heights.length - 1;
+                if (hInc / hTotal > 0.35 || hDec / hTotal > 0.35) return true;
+            }
+            // Also check if max width differs significantly from min non-zero width
+            var nonZeroWidths = widths.filter(function(w) { return w > 0; });
+            if (nonZeroWidths.length > 3) {
+                var maxW = Math.max.apply(null, nonZeroWidths);
+                var minW = Math.min.apply(null, nonZeroWidths);
+                if (minW < maxW * 0.3) return true;
+            }
+            return false;
+        }
+        // --- Direct Triangle Detection (before peak-based method) ---
+        function _detectTriangleDirect(localMask, bw, bh, fillRatio) {
+            if (fillRatio < 0.25 || fillRatio > 0.72) return null;
+            if (!_verifyTriangleFill(localMask, bw, bh)) return null;
+            // Find the 3 extreme points (corners) of the triangle using convex hull approach
+            // Trace boundary and find the 3 points that form the largest triangle
+            var boundary = [];
+            for (var ly = 0; ly < bh; ly++) {
+                for (var lx = 0; lx < bw; lx++) {
+                    if (localMask[ly * bw + lx] !== 1) continue;
+                    var isBdy = (lx === 0 || lx === bw - 1 || ly === 0 || ly === bh - 1);
+                    if (!isBdy) {
+                        if (localMask[(ly - 1) * bw + lx] !== 1 || localMask[(ly + 1) * bw + lx] !== 1 || localMask[ly * bw + lx - 1] !== 1 || localMask[ly * bw + lx + 1] !== 1) isBdy = true;
+                    }
+                    if (isBdy) boundary.push([lx, ly]);
+                }
+            }
+            if (boundary.length < 10) return null;
+            // Sample boundary points to find 3 that form the largest area triangle
+            var step = Math.max(1, Math.floor(boundary.length / 60));
+            var sampled = []; for (var i = 0; i < boundary.length; i += step) sampled.push(boundary[i]);
+            var bestArea = 0, bestP = null;
+            for (var i = 0; i < sampled.length; i++) {
+                for (var j = i + 1; j < sampled.length; j++) {
+                    for (var k = j + 1; k < sampled.length; k++) {
+                        var area = Math.abs((sampled[j][0] - sampled[i][0]) * (sampled[k][1] - sampled[i][1]) - (sampled[k][0] - sampled[i][0]) * (sampled[j][1] - sampled[i][1])) / 2;
+                        if (area > bestArea) { bestArea = area; bestP = [sampled[i], sampled[j], sampled[k]]; }
+                    }
+                }
+            }
+            if (!bestP) return null;
+            // Check if the found triangle covers most of the shape area
+            var shapeArea = 0; for (var i = 0; i < bw * bh; i++) if (localMask[i] === 1) shapeArea++;
+            var triAreaRatio = bestArea / shapeArea;
+            if (triAreaRatio < 0.7) return null;
+            // Convert to percentage coordinates and try to snap to template triangles
+            var pts = bestP.map(function(p) { return { x: Math.round(p[0] / Math.max(1, bw - 1) * 100), y: Math.round(p[1] / Math.max(1, bh - 1) * 100) }; });
+            // Snap coordinates close to 0, 50, 100 (within 8%)
+            pts.forEach(function(p) {
+                [0, 50, 100].forEach(function(v) { if (Math.abs(p.x - v) < 8) p.x = v; if (Math.abs(p.y - v) < 8) p.y = v; });
+            });
+            // Sort points clockwise for proper polygon rendering
+            var cx = (pts[0].x + pts[1].x + pts[2].x) / 3;
+            var cy = (pts[0].y + pts[1].y + pts[2].y) / 3;
+            pts.sort(function(a, b) { return Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx); });
+            return 'polygon(' + pts.map(function(p) { return p.x + '% ' + p.y + '%'; }).join(', ') + ')';
+        }
+        // --- ClipPath / Shape Detection ---
+        function _detectClipPath(framePixels, bx, by, bw, bh) {
+            if (!framePixels || framePixels.length < 50) return null;
+            var fillRatio = framePixels.length / (bw * bh);
+            if (fillRatio > 0.92) return null;
+            // Create local mask
+            var localMask = new Uint8Array(bw * bh);
+            framePixels.forEach(function (p) {
+                var lx = p[0] - bx, ly = p[1] - by;
+                if (lx >= 0 && lx < bw && ly >= 0 && ly < bh) localMask[ly * bw + lx] = 1;
+            });
+            // Heart detection FIRST (before partial rect check)
+            console.log('[CLIP] fillRatio=' + fillRatio.toFixed(3) + ' bw=' + bw + ' bh=' + bh + ' pixels=' + framePixels.length);
+            var heartResult = _detectHeartShape(localMask, bw, bh);
+            if (heartResult) { console.log('[CLIP] -> HEART detected'); return heartResult; }
+            // Direct triangle detection BEFORE partial rect check
+            var directTri = _detectTriangleDirect(localMask, bw, bh, fillRatio);
+            if (directTri) { console.log('[CLIP] -> TRIANGLE detected (direct)'); return directTri; }
+            // Check for partially occluded rectangle
+            if (fillRatio > 0.55 && _isPartialRect(localMask, bw, bh, fillRatio)) { console.log('[CLIP] -> rejected as partial rect'); return null; }
+            // Extract boundary pixels
+            var boundary = [];
+            for (var ly = 0; ly < bh; ly++) {
+                for (var lx = 0; lx < bw; lx++) {
+                    if (localMask[ly * bw + lx] !== 1) continue;
+                    var isBdy = (lx === 0 || lx === bw - 1 || ly === 0 || ly === bh - 1);
+                    if (!isBdy) {
+                        if (localMask[(ly - 1) * bw + lx] !== 1 || localMask[(ly + 1) * bw + lx] !== 1 || localMask[ly * bw + lx - 1] !== 1 || localMask[ly * bw + lx + 1] !== 1) isBdy = true;
+                    }
+                    if (isBdy) boundary.push([lx, ly]);
+                }
+            }
+            if (boundary.length < 20) return null;
+            // Centroid
+            var ccx = 0, ccy = 0;
+            boundary.forEach(function (b) { ccx += b[0]; ccy += b[1]; });
+            ccx /= boundary.length; ccy /= boundary.length;
+            // Radial profile sampling
+            var nBins = 360, binSize = (2 * Math.PI) / nBins;
+            var radialMax = new Float32Array(nBins);
+            boundary.forEach(function (b) {
+                var angle = Math.atan2(b[1] - ccy, b[0] - ccx);
+                var dist = Math.sqrt((b[0] - ccx) * (b[0] - ccx) + (b[1] - ccy) * (b[1] - ccy));
+                var bi = Math.floor((angle + Math.PI) / binSize);
+                bi = Math.min(nBins - 1, Math.max(0, bi));
+                if (dist > radialMax[bi]) radialMax[bi] = dist;
+            });
+            // Fill gaps
+            for (var ig = 0; ig < nBins; ig++) {
+                if (radialMax[ig] === 0) {
+                    radialMax[ig] = (radialMax[(ig - 1 + nBins) % nBins] + radialMax[(ig + 1) % nBins]) / 2;
+                }
+            }
+            // Smooth
+            var smoothR = new Float32Array(nBins), swR = 6;
+            for (var is = 0; is < nBins; is++) {
+                var sum = 0;
+                for (var js = -swR; js <= swR; js++) sum += radialMax[(is + js + nBins) % nBins];
+                smoothR[is] = sum / (2 * swR + 1);
+            }
+            // Stats
+            var avgR = 0;
+            for (var ia = 0; ia < nBins; ia++) avgR += smoothR[ia];
+            avgR /= nBins;
+            var varR = 0;
+            for (var iv = 0; iv < nBins; iv++) varR += (smoothR[iv] - avgR) * (smoothR[iv] - avgR);
+            varR /= nBins;
+            var cvR = Math.sqrt(varR) / avgR;
+            // Circle detection (very low variation)
+            if (cvR < 0.025) return 'circle(50% at 50% 50%)';
+            // Peak detection
+            var minSep = Math.floor(nBins / 15), peaks = [];
+            for (var ip = 0; ip < nBins; ip++) {
+                var isPeak = true;
+                for (var jp = 1; jp <= minSep; jp++) {
+                    if (smoothR[(ip - jp + nBins) % nBins] >= smoothR[ip] || smoothR[(ip + jp) % nBins] >= smoothR[ip]) { isPeak = false; break; }
+                }
+                if (isPeak && smoothR[ip] > avgR * 0.8) peaks.push({ bin: ip, dist: smoothR[ip] });
+            }
+            // Merge nearby peaks
+            var merged = [];
+            peaks.forEach(function (p) {
+                var near = null;
+                for (var im = 0; im < merged.length; im++) {
+                    var dd = Math.abs(merged[im].bin - p.bin);
+                    if (dd > nBins / 2) dd = nBins - dd;
+                    if (dd < minSep) { near = merged[im]; break; }
+                }
+                if (near) { if (p.dist > near.dist) { near.bin = p.bin; near.dist = p.dist; } }
+                else merged.push({ bin: p.bin, dist: p.dist });
+            });
+            var nV = merged.length;
+            // If very few peaks and low CV, it's a circle or ellipse
+            if (nV < 3 && cvR < 0.08) {
+                if (cvR < 0.04) return 'circle(50% at 50% 50%)';
+                var hD = (smoothR[Math.floor(nBins / 2)] + smoothR[0]) / 2;
+                var vD = (smoothR[Math.floor(nBins / 4)] + smoothR[Math.floor(3 * nBins / 4)]) / 2;
+                var eRatio = Math.min(hD, vD) / Math.max(hD, vD);
+                if (eRatio > 0.7 && eRatio < 0.96) {
+                    var rxP = Math.round(Math.min(50, hD / (bw - 1) * 100));
+                    var ryP = Math.round(Math.min(50, vD / (bh - 1) * 100));
+                    return 'ellipse(' + rxP + '% ' + ryP + '% at 50% 50%)';
+                }
+                return 'circle(50% at 50% 50%)';
+            }
+            if (nV < 3 || nV > 12) return null;
+            // Convert peaks to vertex coords
+            var verts = merged.map(function (m) {
+                var ang = -Math.PI + m.bin * binSize;
+                var vx = ccx + m.dist * Math.cos(ang);
+                var vy = ccy + m.dist * Math.sin(ang);
+                return { x: Math.round(Math.max(0, Math.min(100, vx / (bw - 1) * 100))), y: Math.round(Math.max(0, Math.min(100, vy / (bh - 1) * 100))) };
+            });
+            // Shape matching helper
+            function shapeMatch(detected, template) {
+                var best = Infinity;
+                for (var rot = 0; rot < detected.length; rot++) {
+                    var sc = 0;
+                    for (var ti = 0; ti < template.length; ti++) { var di = (ti + rot) % detected.length; sc += Math.abs(detected[di].x - template[ti].x) + Math.abs(detected[di].y - template[ti].y); }
+                    if (sc < best) best = sc;
+                }
+                for (var rot2 = 0; rot2 < detected.length; rot2++) {
+                    var sc2 = 0;
+                    for (var ti2 = 0; ti2 < template.length; ti2++) { var di2 = (detected.length - 1 - ((ti2 + rot2) % detected.length)); sc2 += Math.abs(detected[di2].x - template[ti2].x) + Math.abs(detected[di2].y - template[ti2].y); }
+                    if (sc2 < best) best = sc2;
+                }
+                return best;
+            }
+            // Hexagon
+            if (nV === 6) {
+                var flatHex = [{ x: 25, y: 0 }, { x: 75, y: 0 }, { x: 100, y: 50 }, { x: 75, y: 100 }, { x: 25, y: 100 }, { x: 0, y: 50 }];
+                var pointyHex = [{ x: 50, y: 0 }, { x: 100, y: 25 }, { x: 100, y: 75 }, { x: 50, y: 100 }, { x: 0, y: 75 }, { x: 0, y: 25 }];
+                var fS = shapeMatch(verts, flatHex), pS = shapeMatch(verts, pointyHex);
+                if (fS < 180 || pS < 180) return fS <= pS ? "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)" : "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
+            }
+            // Triangle detection with flexible matching
+            if (nV === 3) {
+                if (fillRatio > 0.75) return null;
+                var tris = [
+                    [{ x: 50, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 }],
+                    [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 50, y: 100 }],
+                    [{ x: 0, y: 50 }, { x: 100, y: 0 }, { x: 100, y: 100 }],
+                    [{ x: 0, y: 0 }, { x: 100, y: 50 }, { x: 0, y: 100 }],
+                    [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }],
+                    [{ x: 0, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 }],
+                    [{ x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 }],
+                    [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 0, y: 100 }]
+                ];
+                var bestTri = null, bestTriS = Infinity;
+                tris.forEach(function (t) { var s = shapeMatch(verts, t); if (s < bestTriS) { bestTriS = s; bestTri = t; } });
+                if (bestTriS < 200 && bestTri && _verifyTriangleFill(localMask, bw, bh)) {
+                    return 'polygon(' + bestTri.map(function (p) { return p.x + '% ' + p.y + '%' }).join(', ') + ')';
+                }
+                // If templates don't match well, use detected vertices directly
+                if (_verifyTriangleFill(localMask, bw, bh)) {
+                    return 'polygon(' + verts.map(function (v) { return v.x + '% ' + v.y + '%' }).join(', ') + ')';
+                }
+                return null;
+            }
+            // Diamond
+            if (nV === 4) {
+                var diamond = [{ x: 50, y: 0 }, { x: 100, y: 50 }, { x: 50, y: 100 }, { x: 0, y: 50 }];
+                if (shapeMatch(verts, diamond) < 120) return "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)";
+            }
+            // Pentagon
+            if (nV === 5) {
+                var pent = [{ x: 50, y: 0 }, { x: 100, y: 38 }, { x: 81, y: 100 }, { x: 19, y: 100 }, { x: 0, y: 38 }];
+                if (shapeMatch(verts, pent) < 150) return "polygon(50% 0%, 100% 38%, 81% 100%, 19% 100%, 0% 38%)";
+            }
+            // Octagon
+            if (nV === 8) {
+                var oct = [{ x: 29, y: 0 }, { x: 71, y: 0 }, { x: 100, y: 29 }, { x: 100, y: 71 }, { x: 71, y: 100 }, { x: 29, y: 100 }, { x: 0, y: 71 }, { x: 0, y: 29 }];
+                if (shapeMatch(verts, oct) < 180) return "polygon(29% 0%, 71% 0%, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0% 71%, 0% 29%)";
+            }
+            // Star (5-pointed, 10 vertices)
+            if (nV === 10) {
+                var star5 = [{ x: 50, y: 0 }, { x: 61, y: 35 }, { x: 98, y: 35 }, { x: 68, y: 57 }, { x: 79, y: 91 }, { x: 50, y: 70 }, { x: 21, y: 91 }, { x: 32, y: 57 }, { x: 2, y: 35 }, { x: 39, y: 35 }];
+                if (shapeMatch(verts, star5) < 250) return "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)";
+            }
+            // Generic polygon for simple shapes (few vertices)
+            if (nV <= 8) return 'polygon(' + verts.map(function (v) { return v.x + '% ' + v.y + '%' }).join(', ') + ')';
+            // Complex shape: use SVG path() for accurate representation
+            var svgPath = _traceContourToSVGPath(boundary, bw, bh);
+            if (svgPath) return { clipPath: 'path("' + svgPath + '")', shapeType: 'path' };
+            // Fallback to polygon
+            return 'polygon(' + verts.map(function (v) { return v.x + '% ' + v.y + '%' }).join(', ') + ')';
+        }
+        // Trace boundary pixels to SVG path string using contour following + Douglas-Peucker simplification
+        function _traceContourToSVGPath(boundary, bw, bh) {
+            if (!boundary || boundary.length < 20) return null;
+            // Order boundary points by angle from centroid
+            var cx = 0, cy = 0;
+            boundary.forEach(function(b) { cx += b[0]; cy += b[1]; });
+            cx /= boundary.length; cy /= boundary.length;
+            // Sort by angle
+            var sorted = boundary.map(function(b) {
+                return { x: b[0], y: b[1], angle: Math.atan2(b[1] - cy, b[0] - cx) };
+            });
+            sorted.sort(function(a, b) { return a.angle - b.angle; });
+            // Remove duplicates and sample evenly
+            var sampled = [sorted[0]];
+            var step = Math.max(1, Math.floor(sorted.length / 200));
+            for (var si = step; si < sorted.length; si += step) {
+                var p = sorted[si];
+                var last = sampled[sampled.length - 1];
+                if (Math.abs(p.x - last.x) > 0.5 || Math.abs(p.y - last.y) > 0.5) sampled.push(p);
+            }
+            if (sampled.length < 6) return null;
+            // Douglas-Peucker simplification
+            function dpSimplify(pts, epsilon) {
+                if (pts.length <= 2) return pts;
+                var dmax = 0, idx = 0;
+                var first = pts[0], last = pts[pts.length - 1];
+                for (var di = 1; di < pts.length - 1; di++) {
+                    var d = _pointToLineDist(pts[di], first, last);
+                    if (d > dmax) { dmax = d; idx = di; }
+                }
+                if (dmax > epsilon) {
+                    var r1 = dpSimplify(pts.slice(0, idx + 1), epsilon);
+                    var r2 = dpSimplify(pts.slice(idx), epsilon);
+                    return r1.slice(0, -1).concat(r2);
+                }
+                return [first, last];
+            }
+            function _pointToLineDist(p, a, b) {
+                var dx = b.x - a.x, dy = b.y - a.y;
+                var len2 = dx * dx + dy * dy;
+                if (len2 === 0) return Math.sqrt((p.x - a.x) * (p.x - a.x) + (p.y - a.y) * (p.y - a.y));
+                var t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
+                var projX = a.x + t * dx, projY = a.y + t * dy;
+                return Math.sqrt((p.x - projX) * (p.x - projX) + (p.y - projY) * (p.y - projY));
+            }
+            // Simplify with adaptive epsilon based on shape size
+            var epsilon = Math.max(bw, bh) * 0.012;
+            var simplified = dpSimplify(sampled, epsilon);
+            if (simplified.length < 4) simplified = dpSimplify(sampled, epsilon * 0.5);
+            if (simplified.length < 4) return null;
+            // Limit max points for performance
+            while (simplified.length > 60) {
+                epsilon *= 1.3;
+                simplified = dpSimplify(sampled, epsilon);
+            }
+            // Convert to percentage-based SVG path (relative to bounding box 0-100%)
+            // Use absolute coordinates since clip-path: path() uses pixel values
+            // We'll scale to a 100x100 viewbox conceptually
+            var pathParts = [];
+            simplified.forEach(function(p, i) {
+                var px = Math.round(p.x / Math.max(1, bw - 1) * 100);
+                var py = Math.round(p.y / Math.max(1, bh - 1) * 100);
+                px = Math.max(0, Math.min(100, px));
+                py = Math.max(0, Math.min(100, py));
+                if (i === 0) pathParts.push('M' + px + ',' + py);
+                else pathParts.push('L' + px + ',' + py);
+            });
+            pathParts.push('Z');
+            return pathParts.join(' ');
+        }
+        function morphClose(mask, w, h, r) {
+            const d = new Uint8Array(w * h);
+            for (let y = 0; y < h; y++)for (let x = 0; x < w; x++) { let f = false; for (let dy = -r; dy <= r && !f; dy++)for (let dx = -r; dx <= r && !f; dx++) { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < w && ny >= 0 && ny < h && mask[ny * w + nx] === 1) f = true } d[y * w + x] = f ? 1 : 0 }
+            const e = new Uint8Array(w * h);
+            for (let y = 0; y < h; y++)for (let x = 0; x < w; x++) { let a = true; for (let dy = -r; dy <= r && a; dy++)for (let dx = -r; dx <= r && a; dx++) { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < w && ny >= 0 && ny < h && d[ny * w + nx] === 0) a = false } e[y * w + x] = a ? 1 : 0 }
+            return e;
+        }
+        function showCtx(e) { const m = document.getElementById('contextMenu'); m.style.left = Math.min(e.clientX, innerWidth - 200) + 'px'; m.style.top = Math.min(e.clientY, innerHeight - 300) + 'px'; m.classList.add('open') }
+        document.addEventListener('click', () => document.getElementById('contextMenu').classList.remove('open'));
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT') return; const ctrl = e.ctrlKey || e.metaKey;
+            if (ctrl && e.key === 'z') { e.preventDefault(); undo(); return } if (ctrl && e.key === 'y') { e.preventDefault(); redo(); return }
+            if (ctrl && e.key === 'd') { e.preventDefault(); duplicateSelected(); return } if (ctrl && e.key === 'c') { e.preventDefault(); copyFrame(); return }
+            if (ctrl && e.key === 'v') { e.preventDefault(); pasteFrame(); return } if (ctrl && e.key === '0') { e.preventDefault(); zoomFit(); return }
+            if (e.key === 'Delete' || e.key === 'Backspace') { if (selectedFrameId) deleteFrame(selectedFrameId); return }
+            if (e.key === 'd' || e.key === 'D') { setTool('draw'); return } if (e.key === 'v' || e.key === 'V') { setTool('select'); return }
+            if (e.key === 'r' || e.key === 'R') { toggleRatioGrid(); return } if (e.key === 'g' || e.key === 'G') { toggleGrid(); return }
+            if (e.key === 'Escape') { selectedFrameId = null; multiSelected.clear(); fullRefresh(); closeExportModal(); closeImportModal(); closePatternModal(); document.getElementById('contextMenu').classList.remove('open'); return }
+            if (selectedFrameId && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+                e.preventDefault(); const f = frames.find(x => x.id === selectedFrameId); if (!f) return; const st = e.shiftKey ? 0.1 : 0.5;
+                if (e.key === 'ArrowLeft') f.x = Math.max(0, f.x - st); if (e.key === 'ArrowRight') f.x = Math.min(100 - f.w, f.x + st);
+                if (e.key === 'ArrowUp') f.y = Math.max(0, f.y - st); if (e.key === 'ArrowDown') f.y = Math.min(100 - f.h, f.y + st);
+                renderCanvas(); updateFrameList(); updateProps();
+            }
+        });
+        function updateMouse(e) { if (!canvasRatio) return; const r = gRect(); const x = px2p(e.clientX - r.left, r.width), y = px2p(e.clientY - r.top, r.height); document.getElementById('stMouse').textContent = (x >= 0 && x <= 100 && y >= 0 && y <= 100) ? rn(x) + '%, ' + rn(y) + '%' : '-' }
+        function rn(n) { return Math.round(n * 100) / 100 }
+        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)) }
+        function fullRefresh() { renderCanvas(); updateFrameList(); updateProps(); updateUndoBtns() }
+        function toast(msg, type) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'show' + (type ? ' ' + type : ''); clearTimeout(t._to); t._to = setTimeout(() => t.className = '', 2500) }
+        window.addEventListener('resize', () => { if (canvasRatio) renderCanvas() });
+        init();
+    </script>
+</body>
+
+</html>
